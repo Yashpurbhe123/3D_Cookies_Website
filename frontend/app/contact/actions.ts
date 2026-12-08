@@ -1,5 +1,3 @@
-'use server'
-
 export type ContactState = { status: 'idle' | 'success' | 'error'; message?: string; errors?: Record<string, string> }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
