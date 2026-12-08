@@ -14,7 +14,7 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', displa
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — Premium Cookies & Signature Brownies`,
+    default: `${site.name} — 100% Eggless Pure Veg Cookies & Brownies`,
     template: `%s — ${site.name}`,
   },
   description: site.description,

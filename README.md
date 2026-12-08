@@ -1,8 +1,8 @@
-# SWEET BITE — Interactive 3D Cookies & Brownies Website
+# SWEET BITE — 100% Eggless & Pure Veg 3D Cookies & Brownies Website
 
-> *Where Every Bite Becomes an Experience.*
+> *100% Eggless. Pure Veg. Pure Indulgence.*
 
-An interactive, photorealistic 3D web experience for **SWEET BITE**, an artisanal cookie and brownie brand. Built with **Next.js (App Router)**, **React Three Fiber**, **Three.js**, **GSAP ScrollTrigger**, **Motion**, and **Tailwind CSS**.
+An interactive, photorealistic 3D web experience for **SWEET BITE**, a **100% eggless, pure vegetarian** artisanal cookie and brownie bakery. Built with **Next.js (App Router)**, **React Three Fiber**, **Three.js**, **GSAP ScrollTrigger**, **Motion**, and **Tailwind CSS**.
 
 ---
 

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { LazyHeroScene } from '@/components/three/lazy'
 import { Eyebrow, SplitHeading } from '@/components/site/motion'
 import { ScrollIndicator } from '@/components/site/scroll-indicator'
+import { VegBadge } from '@/components/site/veg-badge'
 import { useMediaQuery } from '@/lib/use-media'
 
 export function CollectionHero({
@@ -44,6 +45,7 @@ export function CollectionHero({
 
       <div className="pointer-events-none mx-auto w-full max-w-7xl px-4 sm:px-6 md:px-8">
         <div className="pointer-events-auto flex max-w-xl flex-col gap-5 sm:gap-6">
+          <VegBadge label="100% Eggless • Pure Veg" />
           <Eyebrow>{eyebrow}</Eyebrow>
           <SplitHeading
             as="h1"
@@ -65,7 +67,7 @@ export function CollectionHero({
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.32, duration: 0.5 }}
-            className="text-xs tracking-[0.14em] text-cream/50 uppercase"
+            className="text-xs tracking-[0.14em] text-cream/55 uppercase"
           >
             Move cursor to tilt &middot; Click 3D {kind} to {kind === 'cookie' ? 'break' : 'split'}
           </motion.p>

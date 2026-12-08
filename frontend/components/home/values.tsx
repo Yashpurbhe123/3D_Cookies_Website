@@ -2,14 +2,30 @@
 
 import { useRef } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { CookingPot, Heart, Sparkles, Wheat } from 'lucide-react'
+import { CookingPot, Heart, Leaf, Sparkles } from 'lucide-react'
 import { Eyebrow, SplitHeading } from '@/components/site/motion'
 
 const values = [
-  { icon: CookingPot, title: 'Freshly Crafted', body: 'Baked in small batches so every cookie and brownie leaves the oven at its peak.' },
-  { icon: Wheat, title: 'Premium Ingredients', body: 'Real butter, rich cocoa, proper vanilla and chocolate chosen for depth of flavour.' },
-  { icon: Sparkles, title: 'Irresistible Flavours', body: 'From the classic chip to a molten Belgian-style brownie, each recipe has its own character.' },
-  { icon: Heart, title: 'Made With Love', body: 'Hand-scooped, hand-cut and checked with care. You can taste the attention.' },
+  {
+    icon: Leaf,
+    title: '100% Eggless & Pure Veg',
+    body: 'Every cookie and brownie is crafted in an exclusively egg-free, vegetarian kitchen with zero compromises on richness.',
+  },
+  {
+    icon: CookingPot,
+    title: 'Small-Batch Fresh',
+    body: 'Baked in small trays throughout the day so every edge leaves the oven crisp and every centre molten.',
+  },
+  {
+    icon: Sparkles,
+    title: 'Cultured Butter & Cocoa',
+    body: 'Real brown butter, Belgian-style dark chocolate, proper vanilla beans, and roasted nuts chosen for depth.',
+  },
+  {
+    icon: Heart,
+    title: 'Handcrafted With Love',
+    body: 'Hand-scooped, hand-cut, and inspected by eye so every single box tastes unmistakably homemade.',
+  },
 ]
 
 function ValueCard({ value, index }: { value: (typeof values)[number]; index: number }) {
@@ -39,15 +55,15 @@ function ValueCard({ value, index }: { value: (typeof values)[number]; index: nu
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.8, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-cream/10 bg-chocolate p-6 transition-[transform,border-color] duration-300 ease-out hover:border-caramel/50 sm:p-7 lg:p-8"
+      className="group relative flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-cream/10 bg-gradient-to-b from-chocolate to-chocolate/75 p-6 shadow-[0_16px_44px_rgba(0,0,0,0.3)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-caramel/50 hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-7 lg:p-8"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: 'radial-gradient(380px circle at var(--mx) var(--my), color-mix(in oklab, var(--caramel) 16%, transparent), transparent 60%)' }}
+        style={{ background: 'radial-gradient(380px circle at var(--mx) var(--my), color-mix(in oklab, var(--caramel) 18%, transparent), transparent 60%)' }}
       />
       <div className="relative flex items-center justify-between">
-        <span className="flex size-13 items-center justify-center rounded-2xl bg-espresso text-caramel transition-transform duration-700 group-hover:rotate-[360deg] group-hover:bg-caramel group-hover:text-cocoa">
+        <span className="flex size-13 items-center justify-center rounded-2xl border border-cream/10 bg-espresso text-caramel transition-transform duration-700 group-hover:rotate-[360deg] group-hover:bg-caramel group-hover:text-cocoa">
           <Icon className="size-6" aria-hidden="true" />
         </span>
         <span className="text-xs font-medium tracking-[0.2em] text-cream/25">0{index + 1}</span>
@@ -68,13 +84,13 @@ export function Values() {
           <div className="flex flex-col gap-4 sm:gap-5">
             <Eyebrow>Why Sweet Bite</Eyebrow>
             <SplitHeading
-              text="Small details. Big flavour."
-              italicWords={['Big']}
+              text="100% Eggless. Big flavour."
+              italicWords={['Eggless.']}
               className="max-w-xl text-3xl text-cream sm:text-4xl md:text-5xl lg:text-6xl"
             />
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-cream/65 sm:text-base">
-            Four promises that shape every tray we bake, from the first scoop of dough to the last glossy drip.
+            Four pure-veg promises that shape every tray we bake, from the first scoop of dough to the last glossy drip.
           </p>
         </div>
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-5 xl:grid-cols-4">

@@ -1,8 +1,8 @@
 export const site = {
   name: 'SWEET BITE',
-  tagline: 'Where Every Bite Becomes an Experience.',
+  tagline: '100% Eggless. Pure Veg. Pure Indulgence.',
   description:
-    'SWEET BITE crafts premium cookies and signature brownies — small, indulgent moments made with real butter, deep chocolate, and a lot of love.',
+    'SWEET BITE crafts 100% eggless, pure vegetarian cookies and signature brownies — small, indulgent moments made with cultured butter, Belgian dark chocolate, and a lot of love.',
   // Replace the placeholders below with your real brand details.
   contact: {
     email: 'hello@sweetbite.example',

@@ -11,7 +11,16 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Marquee items={['Freshly baked', 'Brown butter', 'Molten centres', 'Deep chocolate', 'Small batches']} />
+      <Marquee
+        items={[
+          '100% Eggless',
+          'Pure Veg Bakery',
+          'Brown butter',
+          'Molten centres',
+          'Belgian chocolate',
+          'Small batches',
+        ]}
+      />
       <Showcase />
       <Signature />
       <Values />

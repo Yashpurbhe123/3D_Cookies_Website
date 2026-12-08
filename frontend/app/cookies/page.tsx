@@ -8,8 +8,8 @@ import { Marquee } from '@/components/site/marquee'
 import { cookies } from '@/lib/products'
 
 export const metadata: Metadata = {
-  title: 'Cookies',
-  description: 'Premium SWEET BITE cookies: crisp golden edges, soft centres and deep chocolate in every bite.',
+  title: '100% Eggless Cookies',
+  description: '100% eggless, pure vegetarian SWEET BITE cookies: crisp golden edges, soft centres and deep chocolate in every bite.',
 }
 
 export default function CookiesPage() {
@@ -17,35 +17,35 @@ export default function CookiesPage() {
     <>
       <CollectionHero
         kind="cookie"
-        eyebrow="The Cookie Collection"
+        eyebrow="100% Eggless • The Cookie Collection"
         title="Golden Edges. Gooey Hearts."
         highlight={['Gooey']}
-        intro="Thick-baked, brown-butter cookies with molten chocolate and that perfect contrast between crisp and soft."
+        intro="100% eggless, pure vegetarian brown-butter cookies baked thick with molten chocolate and an unforgettable contrast between crisp and soft."
       />
-      <Marquee items={['Brown butter', 'Crisp edges', 'Soft centres', 'Flaky salt', 'Pools of chocolate']} />
+      <Marquee items={['100% Eggless', 'Pure Veg', 'Brown butter', 'Crisp edges', 'Soft centres', 'Pools of chocolate']} />
       <IntroSection
-        eyebrow="The art of the cookie"
+        eyebrow="The art of the eggless cookie"
         title="Every cookie tells a warm story."
         highlight={['warm']}
         body={[
-          'Our doughs rest slowly so the sugars deepen and the butter turns nutty. Each one is hand-scooped tall, so the outside caramelises while the middle stays tender.',
-          'We fold in chopped chocolate rather than uniform chips, which melts into glossy pools and ribbons right through the cookie.',
+          'Our 100% eggless, pure vegetarian doughs rest slowly so the sugars deepen and cultured butter turns nutty. Each one is hand-scooped tall, so the outside caramelises while the middle stays lush and tender.',
+          'We fold in hand-chopped chocolate rather than uniform chips, melting into glossy pools and ribbons right through the cookie.',
         ]}
         image="/images/cookie-stack.png"
-        imageAlt="A stack of thick chocolate chip cookies with melted chocolate"
+        imageAlt="A stack of thick eggless chocolate chip cookies with melted chocolate"
       />
       <ProductExplorer products={cookies} title="Meet each cookie up close." highlight={['close']} />
-      <CollectionGrid products={cookies} title="Five cookies, five moods." highlight={['moods']} />
+      <CollectionGrid products={cookies} title="Five eggless cookies, five moods." highlight={['moods']} />
       <QualitySection
-        title="Simple ingredients, done properly."
+        title="Simple vegetarian ingredients, done properly."
         highlight={['properly']}
         image="/images/ingredients.png"
-        imageAlt="Butter, eggs, flour, sugar and chocolate laid out on a dark surface"
+        imageAlt="Cultured butter, roasted nuts, flour, brown sugar, cocoa, vanilla and dark chocolate laid out on dark wood"
         items={[
-          { title: 'Real butter', body: 'Browned slowly for a deep, toffee-like base note.' },
+          { title: '100% Eggless & Pure Veg', body: 'Crafted cleanly in an all-vegetarian kitchen with zero eggs—never compromising on chew or richness.' },
+          { title: 'Real cultured butter', body: 'Browned slowly for a deep, toasted toffee base note.' },
           { title: 'Dark chocolate', body: 'Hand-chopped so it melts in uneven, glossy pools.' },
-          { title: 'Rested dough', body: 'Time lets the flavour develop and the texture improve.' },
-          { title: 'Flaky salt', body: 'A final pinch to make the sweetness sing.' },
+          { title: 'Flaky sea salt', body: 'A final pinch to lift the caramelised sweetness.' },
         ]}
       />
       <ProcessStory

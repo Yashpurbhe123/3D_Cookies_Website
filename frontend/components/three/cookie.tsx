@@ -28,6 +28,9 @@ type CookieProps = {
   getBreak?: () => number
   /** Lets visitors click / tap to break and rejoin the cookie. */
   interactive?: boolean
+  /** Optional externally controlled open/broken state synced with UI buttons. */
+  open?: boolean
+  onToggle?: (open: boolean) => void
 }
 
 type ToppingItem = {
@@ -44,7 +47,7 @@ type PoolItem = {
   geometry: THREE.BufferGeometry
 }
 
-export function Cookie({ look, seed = 2.4, detail = 'high', getBreak, interactive = false }: CookieProps) {
+export function Cookie({ look, seed = 2.4, detail = 'high', getBreak, interactive = false, open, onToggle }: CookieProps) {
   const isRedVelvet = look.dough.toLowerCase() === '#8e1f22'
   const isCaramel = look.chips.toLowerCase() === '#b8692a'
   const isWhiteChoc = look.chips.toLowerCase() === '#f3e4cc'
@@ -93,17 +96,17 @@ export function Cookie({ look, seed = 2.4, detail = 'high', getBreak, interactiv
   const chocolateMaterial = useMemo(
     () =>
       new THREE.MeshPhysicalMaterial({
-        color: isCaramel ? '#2a120a' : look.chips,
+        color: isCaramel ? '#261008' : look.chips,
         normalMap: chocMaps.normalMap,
-        normalScale: new THREE.Vector2(0.18, 0.18),
+        normalScale: new THREE.Vector2(0.16, 0.16),
         roughnessMap: chocMaps.roughnessMap,
-        roughness: isWhiteChoc ? 0.24 : 0.16,
-        clearcoat: isWhiteChoc ? 0.72 : 1.0,
-        clearcoatRoughness: isWhiteChoc ? 0.18 : 0.07,
+        roughness: isWhiteChoc ? 0.2 : 0.1,
+        clearcoat: isWhiteChoc ? 0.78 : 1.0,
+        clearcoatRoughness: isWhiteChoc ? 0.14 : 0.04,
         ior: 1.54,
         sheen: isWhiteChoc ? 0.35 : 0.0,
         sheenColor: new THREE.Color('#fff5e4'),
-        envMapIntensity: 1.45,
+        envMapIntensity: 1.65,
       }),
     [look.chips, isCaramel, isWhiteChoc, chocMaps],
   )
@@ -282,17 +285,45 @@ export function Cookie({ look, seed = 2.4, detail = 'high', getBreak, interactiv
     })
   }, [seed])
 
+  // Gooey melted chocolate pockets embedded inside the broken interior seams
+  const innerPockets = useMemo(() => {
+    const rand = seededRandom(Math.floor(seed * 100) + 91)
+    return [0, 1, 2].flatMap((piece) => {
+      const seamAngle = cookieSeamAngle(piece, 0.45, seed)
+      const r1 = 0.34 + rand() * 0.25
+      const r2 = 0.56 + rand() * 0.2
+      return [
+        {
+          piece,
+          pos: new THREE.Vector3(Math.cos(seamAngle) * r1, 0.03 + (rand() - 0.5) * 0.04, Math.sin(seamAngle) * r1),
+          scale: new THREE.Vector3(0.75, 0.45, 0.75),
+          rot: new THREE.Euler(rand(), rand(), rand()),
+        },
+        {
+          piece,
+          pos: new THREE.Vector3(Math.cos(seamAngle) * r2, 0.02 + (rand() - 0.5) * 0.03, Math.sin(seamAngle) * r2),
+          scale: new THREE.Vector3(0.58, 0.38, 0.58),
+          rot: new THREE.Euler(rand(), rand(), rand()),
+        },
+      ]
+    })
+  }, [seed])
+
   const rootRef = useRef<THREE.Group>(null)
   const pieceRefs = useRef<(THREE.Group | null)[]>([])
   const strandRefs = useRef<(THREE.Mesh | null)[]>([])
   const drizzleGroupRef = useRef<THREE.Group>(null)
   const crumbRef = useRef<THREE.InstancedMesh>(null)
-  const broken = useRef(false)
+  const broken = useRef(Boolean(open))
   const hovered = useRef(false)
   const internalBreak = useRef(0)
   const hoverAmt = useRef(0)
   const lastBreak = useRef(-1)
   const dummy = useMemo(() => new THREE.Object3D(), [])
+
+  useEffect(() => {
+    if (open !== undefined) broken.current = open
+  }, [open])
 
   useEffect(() => {
     return () => {
@@ -401,6 +432,7 @@ export function Cookie({ look, seed = 2.4, detail = 'high', getBreak, interactiv
     if (!interactive || e.delta > 5) return
     e.stopPropagation()
     broken.current = !broken.current
+    onToggle?.(broken.current)
   }
 
   return (
@@ -441,6 +473,19 @@ export function Cookie({ look, seed = 2.4, detail = 'high', getBreak, interactiv
                 geometry={pool.geometry}
                 material={isCaramel && j % 2 === 0 ? caramelMaterial : chocolateMaterial}
                 receiveShadow
+              />
+            ))}
+
+          {innerPockets
+            .filter((p) => p.piece === i)
+            .map((p, j) => (
+              <mesh
+                key={`inner-${j}`}
+                geometry={chunkVariantGeos[j % 2]}
+                material={chocolateMaterial}
+                position={p.pos}
+                rotation={p.rot}
+                scale={p.scale}
               />
             ))}
 

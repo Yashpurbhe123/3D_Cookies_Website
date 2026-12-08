@@ -21,15 +21,33 @@ function ProductTurntable({ children, animate }: { children: ReactNode; animate:
     if (!g) return
     intro.current = animate ? Math.min(1, intro.current + delta * 1.4) : 1
     const e = 1 - Math.pow(1 - intro.current, 3)
+    const mx = animate ? state.pointer.x * 0.16 : 0
+    const my = animate ? -state.pointer.y * 0.1 : 0
     g.scale.setScalar(0.84 + e * 0.16)
-    g.rotation.y = (1 - e) * -0.75 + (animate ? Math.sin(state.clock.elapsedTime * 0.4) * 0.08 : 0)
+    g.rotation.y = THREE.MathUtils.damp(
+      g.rotation.y,
+      (1 - e) * -0.75 + mx + (animate ? Math.sin(state.clock.elapsedTime * 0.4) * 0.08 : 0),
+      4,
+      delta,
+    )
+    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, my, 4, delta)
     g.position.y = (1 - e) * -0.18
   })
 
   return <group ref={ref}>{children}</group>
 }
 
-export default function ProductScene({ product, className }: { product: Product; className?: string }) {
+export default function ProductScene({
+  product,
+  className,
+  open,
+  onToggle,
+}: {
+  product: Product
+  className?: string
+  open?: boolean
+  onToggle?: (open: boolean) => void
+}) {
   const reduced = useReducedMotion()
   const isMobile = useIsMobile()
   const animate = !reduced
@@ -42,7 +60,7 @@ export default function ProductScene({ product, className }: { product: Product;
       fallbackAlt={product.name}
       label={`Interactive 3D ${product.name}. Drag to rotate, click to ${product.category === 'cookie' ? 'break' : 'split'} it.`}
     >
-      <StudioLights intensity={1.05} />
+      <StudioLights intensity={1.08} />
       <PresentationControls
         global={false}
         cursor
@@ -62,6 +80,8 @@ export default function ProductScene({ product, className }: { product: Product;
                   seed={product.slug.length * 0.37}
                   detail={isMobile ? 'low' : 'high'}
                   interactive
+                  open={open}
+                  onToggle={onToggle}
                 />
               ) : (
                 <Brownie
@@ -69,6 +89,8 @@ export default function ProductScene({ product, className }: { product: Product;
                   look={product.look}
                   detail={isMobile ? 'low' : 'high'}
                   interactive
+                  open={open}
+                  onToggle={onToggle}
                 />
               )}
             </group>

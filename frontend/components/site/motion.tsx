@@ -95,10 +95,10 @@ export function CtaLink({
     <Link
       href={href}
       className={cn(
-        'group relative inline-flex h-13 items-center gap-3 overflow-hidden rounded-full pr-2 pl-6 text-sm font-semibold transition-colors',
+        'group relative inline-flex h-13 items-center gap-3 overflow-hidden rounded-full pr-2 pl-6 text-sm font-semibold transition-all duration-300',
         variant === 'solid'
-          ? 'bg-caramel text-cocoa hover:bg-cream'
-          : 'border border-cream/25 text-cream hover:border-caramel hover:text-caramel',
+          ? 'bg-caramel text-cocoa shadow-[0_10px_30px_rgba(198,139,82,0.28)] hover:bg-cream hover:shadow-[0_14px_36px_rgba(255,242,223,0.22)]'
+          : 'border border-cream/25 bg-cocoa/35 text-cream backdrop-blur-sm hover:border-caramel hover:bg-caramel/10 hover:text-caramel',
         className,
       )}
     >

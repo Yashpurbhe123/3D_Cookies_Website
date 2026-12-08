@@ -28,9 +28,12 @@ type BrownieProps = {
   getSplit?: () => number
   /** Lets visitors click / tap to split the brownie. */
   interactive?: boolean
+  /** Optional externally controlled split state synced with UI buttons. */
+  open?: boolean
+  onToggle?: (open: boolean) => void
 }
 
-export function Brownie({ look, detail = 'high', getSplit, interactive = false }: BrownieProps) {
+export function Brownie({ look, detail = 'high', getSplit, interactive = false, open, onToggle }: BrownieProps) {
   const halfLeftGeo = useMemo(() => createBrownieHalfGeometry(-1, 5, detail), [detail])
   const halfRightGeo = useMemo(() => createBrownieHalfGeometry(1, 5, detail), [detail])
   const crustLeftGeo = useMemo(() => createBrownieCrustGeometry(-1, 3, detail), [detail])
@@ -327,10 +330,14 @@ export function Brownie({ look, detail = 'high', getSplit, interactive = false }
   const rightRef = useRef<THREE.Group>(null)
   const moltenCoreRef = useRef<THREE.Mesh>(null)
   const strandRefs = useRef<(THREE.Mesh | null)[]>([])
-  const split = useRef(false)
+  const split = useRef(Boolean(open))
   const hovered = useRef(false)
   const internal = useRef(0)
   const hoverAmt = useRef(0)
+
+  useEffect(() => {
+    if (open !== undefined) split.current = open
+  }, [open])
 
   useEffect(() => {
     return () => {
@@ -549,6 +556,7 @@ export function Brownie({ look, detail = 'high', getSplit, interactive = false }
     if (!interactive || e.delta > 5) return
     e.stopPropagation()
     split.current = !split.current
+    onToggle?.(split.current)
   }
 
   return (

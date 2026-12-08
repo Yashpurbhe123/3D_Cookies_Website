@@ -150,7 +150,7 @@ export const galleryImages = [
   { src: '/images/classic-fudge-brownie.png', alt: 'Classic fudge brownie with a shiny crackled top', category: 'Brownies', w: 1, h: 1 },
   { src: '/images/baker-hands.png', alt: 'Baker scooping cookie dough onto a tray', category: 'Behind the scenes', w: 3, h: 4 },
   { src: '/images/classic-chocolate-chip.png', alt: 'Chocolate chip cookie with melted chocolate pools and sea salt', category: 'Cookies', w: 1, h: 1 },
-  { src: '/images/ingredients.png', alt: 'Chocolate, cocoa, butter, vanilla and flour arranged on dark wood', category: 'Ingredients', w: 4, h: 3 },
+  { src: '/images/ingredients.png', alt: 'Dark chocolate, cocoa, cultured butter, roasted pecans, vanilla and flour arranged on dark wood', category: 'Ingredients', w: 4, h: 3 },
   { src: '/images/brownie-cross-section.png', alt: 'Close-up of a fudgy brownie cross-section', category: 'Close-ups', w: 3, h: 4 },
   { src: '/images/triple-chocolate-brownie.png', alt: 'Triple chocolate brownie with glossy ganache', category: 'Brownies', w: 1, h: 1 },
   { src: '/images/oven-tray.png', alt: 'Fresh cookies on a tray just out of the oven', category: 'Behind the scenes', w: 4, h: 3 },

@@ -73,7 +73,7 @@ export function getCookieMaps(doughHex: string, edgeHex: string, _seed: number, 
   if (existing) return existing
 
   const seed = 2.4
-  const size = 160
+  const size = 224
   const height = new Float32Array(size * size)
   const albedo = new Uint8Array(size * size * 4)
   const rough = new Uint8Array(size * size * 4)
@@ -81,7 +81,7 @@ export function getCookieMaps(doughHex: string, edgeHex: string, _seed: number, 
 
   const [dr, dg, db] = hexToRgb(doughHex)
   const [er, eg, eb] = hexToRgb(edgeHex)
-  const warmPeak: [number, number, number] = [Math.min(1, dr * 1.2 + 0.08), Math.min(1, dg * 1.15 + 0.06), Math.min(1, db * 1.08 + 0.03)]
+  const warmPeak: [number, number, number] = [Math.min(1, dr * 1.24 + 0.09), Math.min(1, dg * 1.17 + 0.06), Math.min(1, db * 1.08 + 0.03)]
 
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
@@ -155,7 +155,7 @@ export function getInteriorCrumbMaps(baseHex: string, _seed: number, fudgeBias =
   if (existing) return existing
 
   const seed = 4.2
-  const size = 160
+  const size = 224
   const height = new Float32Array(size * size)
   const albedo = new Uint8Array(size * size * 4)
   const rough = new Uint8Array(size * size * 4)
@@ -210,7 +210,7 @@ export function getBrownieCrustMaps(crustHex: string, topping: BrownieTopping, s
   const existing = cache.get(key)
   if (existing) return existing
 
-  const size = 160
+  const size = 224
   const height = new Float32Array(size * size)
   const albedo = new Uint8Array(size * size * 4)
   const rough = new Uint8Array(size * size * 4)

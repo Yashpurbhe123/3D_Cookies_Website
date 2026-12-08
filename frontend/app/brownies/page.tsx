@@ -8,8 +8,8 @@ import { Marquee } from '@/components/site/marquee'
 import { brownies } from '@/lib/products'
 
 export const metadata: Metadata = {
-  title: 'Brownies',
-  description: 'Signature SWEET BITE brownies: dense, fudgy, glossy and made with deep dark chocolate.',
+  title: '100% Eggless Brownies',
+  description: '100% eggless, pure vegetarian SWEET BITE brownies: dense, fudgy, glossy and made with deep dark chocolate.',
 }
 
 export default function BrowniesPage() {
@@ -17,44 +17,44 @@ export default function BrowniesPage() {
     <>
       <CollectionHero
         kind="brownie"
-        eyebrow="The Brownie Collection"
+        eyebrow="100% Eggless • The Brownie Collection"
         title="Dense. Fudgy. Unforgettable."
         highlight={['Unforgettable.']}
-        intro="Crackle-topped, chocolate-heavy brownies pulled from the oven at the exact moment the centre turns to fudge."
+        intro="100% eggless, crackle-topped, chocolate-heavy brownies pulled from the oven at the exact moment the centre turns to pure velvet fudge."
       />
-      <Marquee items={['Dark chocolate', 'Crackle top', 'Fudgy centre', 'Glossy ganache', 'Molten heart']} />
+      <Marquee items={['100% Eggless', 'Pure Veg', 'Dark chocolate', 'Crackle top', 'Fudgy centre', 'Molten heart']} />
       <IntroSection
-        eyebrow="Chocolate, deeper"
+        eyebrow="Eggless chocolate, deeper"
         title="Made for serious chocolate lovers."
         highlight={['serious']}
         body={[
-          'Our brownies start with more chocolate than seems reasonable, melted gently with butter and whisked with sugar until the batter turns glossy.',
-          'That whisking creates the paper-thin crackle top, while a short, careful bake keeps the inside dense and fudgy.',
+          'Our 100% eggless brownies start with more dark chocolate than seems reasonable, melted gently with cultured butter and whisked with condensed cream and sugar until glossy.',
+          'That slow emulsion builds our signature paper-thin crackle top without a single egg, while a short bake keeps the heart intensely fudgy.',
         ]}
         image="/images/brownie-cross-section.png"
-        imageAlt="Cross-section of a dense, fudgy brownie"
+        imageAlt="Cross-section of a dense, fudgy eggless brownie"
       />
       <ProductExplorer products={brownies} title="Each brownie, in detail." highlight={['detail.']} />
-      <CollectionGrid products={brownies} title="Five shades of chocolate." highlight={['chocolate.']} />
+      <CollectionGrid products={brownies} title="Five eggless shades of chocolate." highlight={['chocolate.']} />
       <QualitySection
-        title="Chocolate first, always."
+        title="Chocolate first, 100% eggless always."
         highlight={['always.']}
         image="/images/chocolate-pour.png"
         imageAlt="Melted dark chocolate pouring in a glossy stream"
         items={[
-          { title: 'Dark chocolate', body: 'The backbone of every batter, melted slowly for shine.' },
-          { title: 'Cocoa depth', body: 'Rich cocoa adds a second layer of chocolate flavour.' },
-          { title: 'Whisked batter', body: 'Long whisking builds the signature crackle top.' },
-          { title: 'Short bake', body: 'Pulled early so the centre stays dense and fudgy.' },
+          { title: '100% Eggless & Pure Veg', body: 'Slow-whisked condensed cream and butter create natural lift and velvet density with zero eggs.' },
+          { title: 'Dark chocolate', body: 'The backbone of every batter, melted slowly for deep shine.' },
+          { title: 'Whisked batter', body: 'Silky sugar emulsion builds the signature crackle top.' },
+          { title: 'Short bake', body: 'Pulled early so the centre stays dense, rich, and fudgy.' },
         ]}
       />
       <ProcessStory
-        title="The making of a brownie."
+        title="The making of an eggless brownie."
         highlight={['brownie.']}
         steps={[
-          { title: 'Melt the chocolate', body: 'Dark chocolate and butter melt together into a smooth, glossy base.', image: '/images/chocolate-pour.png', alt: 'Melted chocolate pouring' },
-          { title: 'Whisk for crackle', body: 'Eggs and sugar are whisked until pale, the secret to that shiny top.', image: '/images/ingredients.png', alt: 'Baking ingredients' },
-          { title: 'Bake with care', body: 'A short, watchful bake leaves the centre just set and fudgy.', image: '/images/classic-fudge-brownie.png', alt: 'A classic fudge brownie' },
+          { title: 'Melt the chocolate', body: 'Dark chocolate and cultured butter melt together into a smooth, glossy base.', image: '/images/chocolate-pour.png', alt: 'Melted chocolate pouring' },
+          { title: 'Whisk for crackle', body: 'Condensed milk and raw sugar are whisked until silky—the eggless secret to that shiny top.', image: '/images/ingredients.png', alt: 'Pure vegetarian baking ingredients' },
+          { title: 'Bake with care', body: 'A short, watchful bake leaves the centre just set and deeply fudgy.', image: '/images/classic-fudge-brownie.png', alt: 'A classic fudge brownie' },
           { title: 'Cut and reveal', body: 'Cooled, then cut into thick squares to show the dense interior.', image: '/images/brownie-cross-section.png', alt: 'Inside of a brownie' },
         ]}
       />

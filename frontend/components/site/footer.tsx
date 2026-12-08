@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { navLinks, site } from '@/lib/site'
 import { Logo } from './logo'
+import { VegBadge } from './veg-badge'
 
 export function Footer() {
   return (
@@ -12,6 +13,7 @@ export function Footer() {
             <p className="max-w-sm font-serif text-xl leading-snug text-pretty text-cream/90 italic sm:text-2xl">
               {site.tagline}
             </p>
+            <VegBadge label="100% Eggless • Pure Veg Kitchen" className="mt-1" />
           </div>
           <nav aria-label="Footer" className="lg:col-span-2">
             <h2 className="mb-4 text-xs tracking-[0.2em] text-caramel uppercase">Explore</h2>
@@ -51,7 +53,7 @@ export function Footer() {
         </p>
         <div className="flex flex-col justify-between gap-3 border-t border-cream/10 pt-6 text-xs text-cream/50 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} SWEET BITE. All rights reserved.</p>
-          <p>Premium cookies &amp; signature brownies.</p>
+          <p>100% Eggless &amp; Pure Vegetarian Cookies &amp; Brownies.</p>
         </div>
       </div>
     </footer>

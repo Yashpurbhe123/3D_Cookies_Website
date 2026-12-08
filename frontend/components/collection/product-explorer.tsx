@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'motion/react'
-import { LazyProductScene } from '@/components/three/lazy'
+import { ProductStage } from '@/components/three/product-stage'
 import { Eyebrow, SplitHeading } from '@/components/site/motion'
+import { VegBadge } from '@/components/site/veg-badge'
 import type { Product } from '@/lib/products'
 import { cn } from '@/lib/utils'
 
@@ -25,7 +26,7 @@ export function ProductExplorer({ products, title, highlight }: { products: Prod
     <section id="showcase" className="scroll-mt-24 bg-cocoa py-20 sm:py-28 lg:py-36" aria-labelledby="explorer-title">
       <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 sm:gap-12 sm:px-6 md:px-8">
         <div className="flex flex-col gap-4 sm:gap-5">
-          <Eyebrow>Individual showcase</Eyebrow>
+          <Eyebrow>Individual 3D showcase</Eyebrow>
           <SplitHeading
             text={title}
             italicWords={highlight}
@@ -67,21 +68,19 @@ export function ProductExplorer({ products, title, highlight }: { products: Prod
           </div>
 
           <div id="explorer-panel" role="tabpanel" aria-live="polite" className="grid items-center gap-8 md:grid-cols-2 lg:col-span-9">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-cream/10 bg-gradient-to-b from-chocolate/80 via-cocoa/95 to-cocoa shadow-[0_24px_70px_rgba(0,0,0,0.45)] sm:aspect-square">
-              <LazyProductScene product={product} className="h-full w-full" />
-              <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-cream/10 bg-cocoa/75 px-4 py-1.5 text-[11px] whitespace-nowrap text-cream/75 backdrop-blur-md">
-                Drag to rotate &middot; Tap to {product.category === 'cookie' ? 'break' : 'split'}
-              </p>
-            </div>
+            <ProductStage product={product} glow={product.category === 'cookie' ? 'caramel' : 'espresso'} />
             <AnimatePresence mode="wait">
               <motion.div
                 key={product.slug}
-                initial={{ opacity: 0, x: 24 }}
+                initial={{ opacity: 0, x: 20 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -24 }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, x: -20 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col gap-5 sm:gap-6"
               >
+                <div className="flex flex-wrap items-center gap-3">
+                  <VegBadge label="100% Eggless • Pure Veg" />
+                </div>
                 <p className="font-serif text-base text-caramel italic sm:text-lg">{product.tagline}</p>
                 <h3 className="font-serif text-3xl text-cream sm:text-4xl lg:text-5xl">{product.name}</h3>
                 <p className="text-sm leading-relaxed text-cream/70 sm:text-base">{product.description}</p>
@@ -92,7 +91,7 @@ export function ProductExplorer({ products, title, highlight }: { products: Prod
                     </li>
                   ))}
                 </ul>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-cream/10">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-cream/10 shadow-xl">
                   <Image
                     src={product.image}
                     alt={`${product.name} photographed on a dark plate`}

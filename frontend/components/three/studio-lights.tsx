@@ -26,10 +26,13 @@ export function StudioLights({ intensity = 1 }: { intensity?: number }) {
       />
 
       {/* Warm caramel rim / edge-backlight for chocolate gloss and craggy silhouettes */}
-      <directionalLight position={[-4.5, 2.8, -3.5]} intensity={1.85 * intensity} color="#d49358" />
+      <directionalLight position={[-4.5, 2.8, -3.5]} intensity={2.1 * intensity} color="#dfa163" />
+
+      {/* Warm golden edge-kicker for crisp toasted crust & ganache specular highlights */}
+      <directionalLight position={[4.2, 1.4, -3.8]} intensity={1.15 * intensity} color="#f6c48a" />
 
       {/* Cool-neutral soft fill on shadow side for natural crevice separation */}
-      <directionalLight position={[-3.2, -1.2, 4.2]} intensity={0.75 * intensity} color="#f5dfc6" />
+      <directionalLight position={[-3.2, -1.2, 4.2]} intensity={0.8 * intensity} color="#f5dfc6" />
 
       {/* Warm under-bounce accent */}
       <pointLight position={[0.4, -2.6, 2.8]} intensity={5.5 * intensity} color="#ff9f5b" distance={10} decay={2} />
