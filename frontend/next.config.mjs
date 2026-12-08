@@ -6,6 +6,7 @@ const isStaticExport =
 
 const nextConfig = {
   agentRules: false,
+  transpilePackages: ['three'],
   typescript: {
     ignoreBuildErrors: true,
   },

@@ -273,8 +273,16 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
     const t = state.clock.elapsedTime
     const cam = state.camera as THREE.PerspectiveCamera
 
-    px.current = THREE.MathUtils.damp(px.current, state.pointer.x, 3.2, delta)
-    py.current = THREE.MathUtils.damp(py.current, state.pointer.y, 3.2, delta)
+    px.current = isMobile ? 0 : THREE.MathUtils.damp(px.current, state.pointer.x, 3.2, delta)
+    py.current = isMobile ? 0 : THREE.MathUtils.damp(py.current, state.pointer.y, 3.2, delta)
+
+    const aspect = state.size.width / Math.max(1, state.size.height)
+    const portraitFactor =
+      aspect < 0.95
+        ? Math.min(2.15, Math.pow(1.05 / Math.max(0.42, aspect), 0.72))
+        : aspect < 1.35
+          ? Math.min(1.28, 1.35 / Math.max(0.95, aspect))
+          : 1.0
 
     // Smoothly interpolate camera across the 10-stage keyframe path
     let kIdx = 0
@@ -293,15 +301,21 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
     scratchLook.set(k0.look[0], k0.look[1], k0.look[2])
     scratchLookB.set(k1.look[0], k1.look[1], k1.look[2])
     scratchLook.lerp(scratchLookB, localT)
+    if (aspect < 0.95) {
+      // Shift look target subtly downward on portrait screens so 3D scenes sit above mobile copy
+      scratchLook.y -= 0.2
+    }
 
     // Stage 01 & Stage 10 ambient hero orbital camera sweep
     const stage1Drift = 1 - segment(p, 0.08, 0.14)
     const stage10Orbit = segment(p, 0.9, 1.0)
-    const zScale = isMobile ? 1.24 : 1.0
     cam.position.set(
-      scratchPos.x + Math.sin(t * 0.35) * 0.45 * stage1Drift + Math.sin(t * 0.45) * 0.65 * stage10Orbit + px.current * 0.22,
-      scratchPos.y + Math.cos(t * 0.4) * 0.08 * stage10Orbit + py.current * 0.14,
-      scratchPos.z * zScale,
+      scratchPos.x * (aspect < 0.95 ? 0.78 : 1) +
+        Math.sin(t * 0.35) * 0.4 * stage1Drift +
+        Math.sin(t * 0.45) * 0.55 * stage10Orbit +
+        px.current * 0.22,
+      scratchPos.y + Math.cos(t * 0.4) * 0.07 * stage10Orbit + py.current * 0.14,
+      scratchPos.z * portraitFactor,
     )
     const targetFov = THREE.MathUtils.lerp(k0.fov, k1.fov, localT)
     if (Math.abs(cam.fov - targetFov) > 0.05) {
@@ -568,8 +582,10 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
     const heroReveal = easeOut(segment(p, 0.905, 0.955))
     if (finaleGroup.current) {
       finaleGroup.current.visible = p >= 0.902
-      finaleGroup.current.position.set(0, THREE.MathUtils.lerp(-0.12, -0.02, heroReveal), 0)
-      const heroScale = THREE.MathUtils.lerp(0.45, isMobile ? 0.78 : 0.94, heroReveal)
+      const targetHeroY = aspect < 0.85 ? 0.06 : -0.02
+      const targetHeroScale = aspect < 0.72 ? 0.8 : isMobile ? 0.85 : 0.94
+      finaleGroup.current.position.set(0, THREE.MathUtils.lerp(-0.12, targetHeroY, heroReveal), 0)
+      const heroScale = THREE.MathUtils.lerp(0.45, targetHeroScale, heroReveal)
       finaleGroup.current.scale.setScalar(heroScale)
     }
     if (heroCookieSpinRef.current && p >= 0.902) {

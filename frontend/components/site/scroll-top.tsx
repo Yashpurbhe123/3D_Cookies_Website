@@ -39,7 +39,7 @@ export function ScrollTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll back to top"
       className={cn(
-        'group fixed right-5 bottom-5 z-[60] flex size-12 items-center justify-center rounded-full border border-cream/15 bg-cocoa/80 text-cream shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:border-caramel hover:text-caramel',
+        'group fixed right-3.5 bottom-3.5 z-[60] flex size-10 items-center justify-center rounded-full border border-cream/15 bg-cocoa/80 text-cream shadow-[0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-md transition-all duration-300 hover:border-caramel hover:text-caramel sm:right-5 sm:bottom-5 sm:size-12',
         visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
       )}
     >

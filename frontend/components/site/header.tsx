@@ -133,7 +133,7 @@ export function Header() {
                     key={href}
                     href={href}
                     className={cn(
-                      'relative rounded-lg px-2.5 py-1.5 text-xs font-bold tracking-wide whitespace-nowrap transition-colors',
+                      'relative rounded-lg px-2 py-1 text-[11px] font-bold tracking-wide whitespace-nowrap transition-colors',
                       active ? 'bg-caramel/15 text-caramel' : 'text-cream/85 hover:text-cream',
                     )}
                   >
@@ -204,8 +204,8 @@ export function Header() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,color-mix(in_oklab,var(--caramel)_16%,transparent),transparent_55%)]"
             />
-            <nav aria-label="Mobile" className="relative my-auto py-6">
-              <ul className="flex flex-col gap-3">
+            <nav aria-label="Mobile" className="relative my-auto py-4">
+              <ul className="flex flex-col gap-1.5 sm:gap-3">
                 {navLinks.map((link, i) => {
                   const active = isActive(pathname, link.href)
                   return (
@@ -220,7 +220,7 @@ export function Header() {
                         onClick={() => setOpen(false)}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'group flex items-baseline justify-between border-b border-cream/10 py-3 font-serif text-3xl font-bold tracking-tight transition-colors sm:text-5xl',
+                          'group flex items-baseline justify-between border-b border-cream/10 py-2.5 font-serif text-2xl font-bold tracking-tight transition-colors sm:py-3 sm:text-4xl',
                           active ? 'text-caramel italic' : 'text-cream hover:text-caramel',
                         )}
                       >

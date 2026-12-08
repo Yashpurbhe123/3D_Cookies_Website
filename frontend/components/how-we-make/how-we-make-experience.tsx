@@ -129,6 +129,7 @@ export function HowWeMakeExperience() {
         start: 'top top',
         end: 'bottom bottom',
         scrub: reduced ? true : 0.85,
+        invalidateOnRefresh: true,
         onUpdate: (self) => {
           progress.current = self.progress
           let next = 0
@@ -158,7 +159,7 @@ export function HowWeMakeExperience() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-[1100svh] bg-cocoa"
+      className="relative h-[850svh] bg-cocoa sm:h-[980svh] lg:h-[1100svh]"
       aria-label="How Sweet Bite makes 100% eggless cookies — interactive 3D journey"
     >
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
@@ -178,20 +179,20 @@ export function HowWeMakeExperience() {
         {/* Continuous Scroll-Controlled 3D Scene */}
         <LazyHowWeMakeScene progress={progress} className="absolute inset-0 h-full w-full" />
 
-        {/* Subtle editorial scrims preserving legibility while letting the 3D scene dominate */}
+        {/* Subtle editorial scrims preserving legibility across short & portrait viewports */}
         <div
           aria-hidden="true"
           className={cn(
             'pointer-events-none absolute inset-x-0 bottom-0 transition-opacity duration-500',
             isFinale
-              ? 'h-64 bg-gradient-to-t from-cocoa via-cocoa/75 to-transparent sm:h-72'
-              : 'h-56 bg-gradient-to-t from-cocoa via-cocoa/60 to-transparent',
+              ? 'h-56 bg-gradient-to-t from-cocoa via-cocoa/75 to-transparent sm:h-64 md:h-72'
+              : 'h-52 bg-gradient-to-t from-cocoa via-cocoa/65 to-transparent sm:h-56',
           )}
         />
 
-        {/* Clean Bottom Editorial Layer & Slim Edge Stage Rail */}
-        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[94rem] flex-1 flex-col justify-end px-4 pb-6 sm:px-6 sm:pb-10 lg:px-8">
-          {/* Slim Right-Side Vertical Stage Rail (tucked snugly on the far right border) */}
+        {/* Clean Responsive Bottom Editorial Layer & Adaptive Stage Rails */}
+        <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-[94rem] flex-1 flex-col justify-end px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-8 lg:px-8 lg:pb-10">
+          {/* Desktop/Tablet Right-Side Slim Stage Rail */}
           <nav
             aria-label="Production stages"
             className="pointer-events-auto absolute top-1/2 right-2 hidden -translate-y-1/2 flex-col items-center gap-1.5 rounded-full border border-cream/12 bg-cocoa/75 px-1.5 py-2.5 backdrop-blur-md sm:right-3 md:flex"
@@ -230,42 +231,72 @@ export function HowWeMakeExperience() {
             })}
           </nav>
 
-          {/* Bottom Stage Typography */}
-          <div className={cn('flex items-end justify-between gap-6', isFinale && 'justify-center text-center')}>
+          {/* Compact Mobile Horizontal 10-Stage Selector Dots (< md screens) */}
+          <nav
+            aria-label="Mobile production stages"
+            className={cn(
+              'pointer-events-auto mb-3 flex w-fit items-center gap-1.5 rounded-full border border-cream/12 bg-cocoa/70 px-2.5 py-1.5 backdrop-blur-md md:hidden',
+              isFinale && 'mx-auto',
+            )}
+          >
+            {STAGES.map((s, i) => {
+              const active = i === stageIdx
+              return (
+                <button
+                  key={s.label}
+                  type="button"
+                  onClick={() => jumpToStage(i)}
+                  aria-label={`Jump to stage ${i + 1}: ${s.label}`}
+                  aria-current={active ? 'step' : undefined}
+                  className="flex items-center justify-center p-0.5"
+                >
+                  <span
+                    className={cn(
+                      'block rounded-full transition-all duration-300',
+                      active ? 'h-1.5 w-4 bg-caramel shadow-[0_0_8px_var(--caramel)]' : 'size-1.5 bg-cream/25',
+                    )}
+                  />
+                </button>
+              )
+            })}
+          </nav>
+
+          {/* Bottom Fluid Typography */}
+          <div className={cn('flex items-end justify-between gap-4 sm:gap-6', isFinale && 'justify-center text-center')}>
             <AnimatePresence mode="wait">
               {isFinale ? (
                 <motion.div
                   key="stage-finale"
-                  initial={reduced ? false : { opacity: 0, y: 16 }}
+                  initial={reduced ? false : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex max-w-2xl flex-col items-center gap-3"
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex max-w-2xl flex-col items-center gap-2 sm:gap-3"
                 >
-                  <span className="text-[11px] font-medium tracking-[0.28em] text-caramel uppercase">
+                  <span className="text-[10px] font-medium tracking-[0.26em] text-caramel uppercase sm:text-[11px]">
                     10 &mdash; The Hero Cookie
                   </span>
-                  <h1 className="font-serif text-4xl leading-[0.98] tracking-tight text-balance text-cream sm:text-5xl md:text-6xl">
+                  <h1 className="font-serif text-[clamp(2rem,6.5vw,3.75rem)] leading-[0.98] tracking-tight text-balance text-cream">
                     {renderHighlightedHeadline(stage.headline, stage.highlight)}
                   </h1>
                 </motion.div>
               ) : (
                 <motion.div
                   key={`stage-${stageIdx}`}
-                  initial={reduced ? false : { opacity: 0, y: 12 }}
+                  initial={reduced ? false : { opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex max-w-xl flex-col gap-2.5 sm:gap-3"
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  className="flex max-w-xl flex-col gap-2 sm:gap-2.5 md:pr-10"
                 >
-                  <span className="flex items-center gap-2.5 text-[11px] font-medium tracking-[0.26em] text-caramel uppercase">
-                    <span aria-hidden="true" className="h-px w-6 bg-caramel/70" />
+                  <span className="flex items-center gap-2 text-[10px] font-medium tracking-[0.24em] text-caramel uppercase sm:gap-2.5 sm:text-[11px]">
+                    <span aria-hidden="true" className="h-px w-5 bg-caramel/70 sm:w-6" />
                     {String(stageIdx + 1).padStart(2, '0')} &mdash; {stage.label}
                   </span>
-                  <h1 className="font-serif text-3xl leading-[1.03] tracking-tight text-balance text-cream sm:text-4xl md:text-5xl lg:text-[3.35rem]">
+                  <h1 className="font-serif text-[clamp(1.65rem,5.2vw,3.35rem)] leading-[1.03] tracking-tight text-balance text-cream">
                     {renderHighlightedHeadline(stage.headline, stage.highlight)}
                   </h1>
-                  <p className="max-w-md text-xs leading-relaxed text-pretty text-cream/70 sm:text-sm">
+                  <p className="max-w-md text-xs leading-relaxed text-pretty text-cream/75 sm:text-sm">
                     {stage.caption}
                   </p>
                 </motion.div>
@@ -273,7 +304,7 @@ export function HowWeMakeExperience() {
             </AnimatePresence>
 
             {stageIdx === 0 && (
-              <div className="hidden flex-col items-end gap-1.5 text-right sm:flex">
+              <div className="hidden shrink-0 flex-col items-end gap-1.5 text-right md:flex">
                 <span className="text-[10px] tracking-[0.26em] text-caramel/85 uppercase">Scroll to bake</span>
                 <span aria-hidden="true" className="h-8 w-px animate-pulse bg-gradient-to-b from-caramel to-transparent" />
               </div>
