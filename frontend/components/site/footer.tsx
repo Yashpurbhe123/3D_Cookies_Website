@@ -5,7 +5,8 @@ import { VegBadge } from './veg-badge'
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-cream/10 bg-cocoa">
+    <footer className="relative overflow-hidden border-t border-caramel/20 bg-gradient-to-b from-cocoa to-[#0d0604]">
+      <div className="hairline-gold absolute inset-x-0 top-0" aria-hidden="true" />
       <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 pt-16 pb-8 sm:gap-16 sm:px-6 sm:pt-20 sm:pb-10 md:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col gap-4 sm:col-span-2 lg:col-span-5">

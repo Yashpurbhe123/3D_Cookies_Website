@@ -13,17 +13,17 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
 
   return (
     <motion.article
-      initial={reduced ? false : { opacity: 0, y: 32 }}
+      initial={reduced ? false : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.7, delay: (index % 5) * 0.06, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col gap-3.5"
+      className="group relative flex flex-col gap-3.5 transition-transform duration-500 ease-out hover:-translate-y-1.5"
     >
       <Link
         href={href}
         className="flex flex-col gap-3.5 rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-cream/10 bg-chocolate transition-all duration-500 group-hover:border-caramel/45 group-hover:shadow-[0_24px_56px_rgba(0,0,0,0.55)]">
+        <div className="luxury-panel relative aspect-[4/5] overflow-hidden rounded-3xl border border-cream/12 bg-chocolate transition-all duration-500 group-hover:border-caramel/55 group-hover:shadow-[0_28px_64px_rgba(0,0,0,0.6)]">
           <Image
             src={product.image}
             alt={product.name}
@@ -33,12 +33,12 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-cocoa/92 via-cocoa/25 to-transparent opacity-65 transition-opacity duration-500 group-hover:opacity-100"
+            className="absolute inset-0 bg-gradient-to-t from-cocoa/95 via-cocoa/30 to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100"
           />
 
           {/* Top badges: Pure Veg indicator + Interactive Arrow */}
           <div className="absolute inset-x-3.5 top-3.5 flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-cocoa/75 px-2.5 py-1 text-[10px] font-medium tracking-[0.14em] text-emerald-200 uppercase backdrop-blur-md">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-cocoa/80 px-2.5 py-1 text-[10px] font-medium tracking-[0.14em] text-emerald-200 uppercase backdrop-blur-md">
               <VegMark className="size-3" />
               <span>Eggless</span>
             </span>
@@ -47,13 +47,15 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
             </span>
           </div>
 
-          <div className="absolute right-4 bottom-4 left-4 flex flex-col gap-2 translate-y-2 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-            <p className="text-xs leading-relaxed text-cream/90 sm:text-sm">{product.tagline}</p>
+          <div className="absolute right-4 bottom-4 left-4 flex flex-col gap-2 transition-all duration-500">
+            <p className="text-xs leading-relaxed text-cream/90 opacity-90 transition-opacity group-hover:opacity-100 sm:text-sm">
+              {product.tagline}
+            </p>
             <div className="flex flex-wrap gap-1.5">
               {product.notes.slice(0, 2).map((note) => (
                 <span
                   key={note}
-                  className="rounded-full border border-cream/15 bg-cocoa/70 px-2.5 py-0.5 text-[10px] text-cream/85 backdrop-blur"
+                  className="rounded-full border border-cream/15 bg-cocoa/75 px-2.5 py-0.5 text-[10px] text-cream/85 backdrop-blur"
                 >
                   {note}
                 </span>
@@ -62,11 +64,16 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
           </div>
         </div>
 
-        <div className="flex items-baseline justify-between gap-3 px-1">
-          <h3 className="font-serif text-lg text-cream transition-colors group-hover:text-caramel sm:text-xl">
-            {product.name}
-          </h3>
-          <span className="shrink-0 text-[10px] tracking-[0.2em] text-caramel uppercase">{product.category}</span>
+        <div className="flex flex-col gap-1 px-1">
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="font-serif text-lg text-cream transition-colors group-hover:text-caramel sm:text-xl">
+              {product.name}
+            </h3>
+            <span className="shrink-0 text-[10px] tracking-[0.2em] text-caramel uppercase">{product.category}</span>
+          </div>
+          <span className="text-[11px] tracking-[0.14em] text-cream/40 uppercase transition-colors group-hover:text-caramel/85">
+            Inspect in 3D &rarr;
+          </span>
         </div>
       </Link>
     </motion.article>

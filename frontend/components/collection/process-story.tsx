@@ -28,7 +28,7 @@ export function ProcessStory({ title, highlight, steps }: { title: string; highl
           />
         </div>
         <div className="grid gap-10 md:grid-cols-2 lg:gap-14">
-          <div className="sticky top-28 hidden aspect-[4/5] overflow-hidden rounded-[2rem] border border-cream/10 md:block">
+          <div className="luxury-panel sticky top-28 hidden aspect-[4/5] overflow-hidden rounded-[2rem] border border-cream/12 md:block">
             {steps.map((s, i) => (
               <motion.div
                 key={s.image}
@@ -40,14 +40,28 @@ export function ProcessStory({ title, highlight, steps }: { title: string; highl
                 <Image src={s.image} alt={s.alt} fill sizes="45vw" className="object-cover" />
               </motion.div>
             ))}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-cocoa/80 via-transparent to-transparent" />
+            <span className="pointer-events-none absolute bottom-5 left-5 rounded-full border border-cream/15 bg-cocoa/75 px-4 py-1.5 text-xs tracking-[0.2em] text-caramel uppercase backdrop-blur-md">
+              Step 0{active + 1} / 0{steps.length}
+            </span>
           </div>
           <ol className="flex flex-col">
             {steps.map((s, i) => (
               <li
                 key={s.title}
-                className="flex min-h-[45svh] flex-col justify-center gap-4 border-t border-cream/10 py-8 sm:gap-5 sm:py-10 md:min-h-[65svh]"
+                className={cn(
+                  'relative flex min-h-[45svh] flex-col justify-center gap-4 border-t py-8 pl-6 transition-colors sm:gap-5 sm:py-10 md:min-h-[65svh]',
+                  i === active ? 'border-caramel/45' : 'border-cream/10',
+                )}
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-cream/10 md:hidden">
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    'absolute top-1/2 left-0 size-2.5 -translate-y-1/2 rounded-full transition-all duration-300',
+                    i === active ? 'scale-125 bg-caramel shadow-[0_0_12px_var(--caramel)]' : 'bg-cream/20',
+                  )}
+                />
+                <div className="luxury-panel relative aspect-[4/3] overflow-hidden rounded-2xl border border-cream/12 md:hidden">
                   <Image src={s.image} alt={s.alt} fill sizes="92vw" className="object-cover" />
                 </div>
                 <span className={cn('text-xs tracking-[0.25em] uppercase transition-colors', i === active ? 'text-caramel' : 'text-cream/40')}>

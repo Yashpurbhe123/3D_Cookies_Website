@@ -33,6 +33,12 @@ export function CollectionHero({
       aria-label={`${title} hero`}
     >
       <div aria-hidden="true" className={`absolute inset-0 -z-30 ${bg}`} />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 right-[13%] -z-25 hidden size-[28rem] -translate-y-1/2 items-center justify-center lg:flex"
+      >
+        <div className="animate-orbit-slow size-full rounded-full border border-dashed border-caramel/15" />
+      </div>
 
       <div className="relative h-[40svh] min-h-[260px] w-full sm:h-[44svh] lg:absolute lg:inset-0 lg:-z-20 lg:h-full">
         <LazyHeroScene kind={kind} centered={!isDesktop} className="h-full w-full" />
@@ -53,7 +59,7 @@ export function CollectionHero({
             italicWords={highlight}
             animateOnMount
             delay={0.08}
-            className="text-4xl leading-[0.98] text-cream sm:text-5xl md:text-6xl xl:text-7xl"
+            className="text-4xl leading-[0.96] text-cream sm:text-5xl md:text-6xl xl:text-7xl"
           />
           <motion.p
             initial={reduced ? false : { opacity: 0, y: 12 }}
@@ -63,14 +69,17 @@ export function CollectionHero({
           >
             {intro}
           </motion.p>
-          <motion.p
+          <motion.div
             initial={reduced ? false : { opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.32, duration: 0.5 }}
-            className="text-xs tracking-[0.14em] text-cream/55 uppercase"
+            className="inline-flex w-fit items-center gap-2.5 rounded-full border border-cream/12 bg-cocoa/60 px-4 py-2 text-[11px] tracking-[0.14em] text-cream/70 uppercase backdrop-blur-md"
           >
-            Move cursor to tilt &middot; Click 3D {kind} to {kind === 'cookie' ? 'break' : 'split'}
-          </motion.p>
+            <span className="size-1.5 rounded-full bg-caramel" />
+            <span>
+              Move cursor to tilt &middot; Click 3D {kind} to {kind === 'cookie' ? 'break' : 'split'}
+            </span>
+          </motion.div>
         </div>
       </div>
       <ScrollIndicator />

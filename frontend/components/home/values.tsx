@@ -55,30 +55,39 @@ function ValueCard({ value, index }: { value: (typeof values)[number]; index: nu
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-50px' }}
       transition={{ duration: 0.8, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-cream/10 bg-gradient-to-b from-chocolate to-chocolate/75 p-6 shadow-[0_16px_44px_rgba(0,0,0,0.3)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-caramel/50 hover:shadow-[0_24px_60px_rgba(0,0,0,0.45)] sm:p-7 lg:p-8"
+      className="luxury-panel group relative flex flex-col justify-between gap-8 overflow-hidden rounded-3xl border border-cream/10 bg-gradient-to-b from-chocolate/95 to-cocoa/80 p-6 transition-[transform,border-color] duration-300 ease-out hover:border-caramel/50 sm:p-7 lg:p-8"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: 'radial-gradient(380px circle at var(--mx) var(--my), color-mix(in oklab, var(--caramel) 18%, transparent), transparent 60%)' }}
+        style={{
+          background:
+            'radial-gradient(380px circle at var(--mx) var(--my), color-mix(in oklab, var(--caramel) 20%, transparent), transparent 60%)',
+        }}
       />
       <div className="relative flex items-center justify-between">
-        <span className="flex size-13 items-center justify-center rounded-2xl border border-cream/10 bg-espresso text-caramel transition-transform duration-700 group-hover:rotate-[360deg] group-hover:bg-caramel group-hover:text-cocoa">
+        <span className="flex size-13 items-center justify-center rounded-2xl border border-caramel/25 bg-espresso text-caramel shadow-inner transition-transform duration-700 group-hover:rotate-[360deg] group-hover:bg-caramel group-hover:text-cocoa">
           <Icon className="size-6" aria-hidden="true" />
         </span>
-        <span className="text-xs font-medium tracking-[0.2em] text-cream/25">0{index + 1}</span>
+        <span className="font-serif text-lg text-cream/25 italic transition-colors group-hover:text-caramel/75">
+          0{index + 1}
+        </span>
       </div>
       <div className="relative flex flex-col gap-2.5">
         <h3 className="font-serif text-xl text-cream sm:text-2xl">{value.title}</h3>
         <p className="text-sm leading-relaxed text-cream/65">{value.body}</p>
       </div>
+      <span
+        aria-hidden="true"
+        className="absolute right-6 bottom-0 left-6 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-caramel via-cream/60 to-transparent transition-transform duration-500 group-hover:scale-x-100"
+      />
     </motion.li>
   )
 }
 
 export function Values() {
   return (
-    <section className="bg-cocoa py-20 sm:py-28 lg:py-36" aria-labelledby="values-title">
+    <section className="relative bg-cocoa py-20 sm:py-28 lg:py-36" aria-labelledby="values-title">
       <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 sm:gap-16 sm:px-6 md:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="flex flex-col gap-4 sm:gap-5">

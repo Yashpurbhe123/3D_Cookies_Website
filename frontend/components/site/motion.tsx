@@ -57,7 +57,10 @@ export function SplitHeading({
       {words.map((word, i) => (
         <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] align-bottom">
           <motion.span
-            className={cn('inline-block', italicWords.includes(word.replace(/[.,]/g, '')) && 'text-caramel italic')}
+            className={cn(
+              'inline-block',
+              italicWords.includes(word.replace(/[.,]/g, '')) && 'text-gold-gradient pr-[0.06em] italic',
+            )}
             initial={reduced ? false : { y: '110%' }}
             {...trigger}
             transition={{ duration: 1, delay: delay + i * 0.06, ease }}
