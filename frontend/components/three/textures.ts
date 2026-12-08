@@ -76,7 +76,7 @@ export function getCookieMaps(doughHex: string, edgeHex: string, _seed: number, 
   if (existing) return existing
 
   const seed = 2.4
-  const size = 224
+  const size = 160
   const height = new Float32Array(size * size)
   const albedo = new Uint8Array(size * size * 4)
   const rough = new Uint8Array(size * size * 4)
@@ -158,7 +158,7 @@ export function getInteriorCrumbMaps(baseHex: string, _seed: number, fudgeBias =
   if (existing) return existing
 
   const seed = 4.2
-  const size = 224
+  const size = 160
   const height = new Float32Array(size * size)
   const albedo = new Uint8Array(size * size * 4)
   const rough = new Uint8Array(size * size * 4)
@@ -371,6 +371,42 @@ export function getWalnutMaps(): PBRMapSet {
     map: buildDataTex(albedo, size, true),
     normalMap: buildDataTex(heightToNormal(height, size, 2.2, true), size, false),
     roughnessMap: buildDataTex(rough, size, false),
+  }
+  cache.set(key, set)
+  return set
+}
+
+/** Lightweight neutral alabaster granular powder/dough micro-texture (tintable via material color). */
+export function getPowderMaps(): PBRMapSet {
+  const key = 'powder-neutral-pbr'
+  const existing = cache.get(key)
+  if (existing) return existing
+
+  const size = 112
+  const height = new Float32Array(size * size)
+  const albedo = new Uint8Array(size * size * 4)
+  const rough = new Uint8Array(size * size * 4)
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const u = x / size
+      const v = y / size
+      const soft = fbm2(u * 10, v * 10, 2)
+      const grain = hash2(x * 1.3, y * 1.7)
+      const h = soft * 0.65 + grain * 0.35
+      height[y * size + x] = h
+      const idx = (y * size + x) * 4
+      const shade = 0.84 + h * 0.16
+      writeRgb(albedo, idx, shade, shade, shade)
+      const rv = clamp01(0.76 + (1 - h) * 0.2)
+      writeRgb(rough, idx, rv, rv, rv)
+    }
+  }
+
+  const set: PBRMapSet = {
+    map: buildDataTex(albedo, size, true, 2),
+    normalMap: buildDataTex(heightToNormal(height, size, 1.4, true), size, false, 2),
+    roughnessMap: buildDataTex(rough, size, false, 2),
   }
   cache.set(key, set)
   return set

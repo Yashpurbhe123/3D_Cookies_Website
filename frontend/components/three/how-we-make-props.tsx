@@ -5,7 +5,7 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { createChipGeometry, createChocolateChunkGeometry } from './geometry'
 import { fbm, seededRandom } from './noise'
-import { getChocolateMaps, getCookieMaps } from './textures'
+import { getChocolateMaps, getPowderMaps } from './textures'
 
 /** Smooth, indexed sculpted cookie dough mound with organic scoop lobes and pan-rest bottom. */
 export function createDoughGeometry(radius = 0.42) {
@@ -579,18 +579,16 @@ export function IngredientSet({ itemRefs }: { itemRefs: React.MutableRefObject<(
     return new THREE.TubeGeometry(curve, 24, 0.022, 10, false)
   }, [])
 
-  // Cached granular studio textures (shared cache in textures.ts, zero redundant regen)
-  const flourMaps = useMemo(() => getCookieMaps('#f8f0e2', '#e8dcc6', 1.4, false), [])
-  const brownSugarMaps = useMemo(() => getCookieMaps('#a55b22', '#70380e', 5.2, true), [])
-  const sugarMaps = useMemo(() => getCookieMaps('#fffcf6', '#efe5d6', 3.1, true), [])
-  const cocoaMaps = useMemo(() => getCookieMaps('#3b180e', '#240b05', 4.7, false), [])
+  // Single shared granular texture set tinted per ingredient color (instant initial mount)
+  const powderMaps = useMemo(() => getPowderMaps(), [])
   const chocMaps = useMemo(() => getChocolateMaps(), [])
 
   const mats = useMemo(
     () => ({
       flour: new THREE.MeshStandardMaterial({
-        map: flourMaps.map,
-        normalMap: flourMaps.normalMap,
+        color: '#f8f0e2',
+        map: powderMaps.map,
+        normalMap: powderMaps.normalMap,
         normalScale: new THREE.Vector2(0.7, 0.7),
         roughness: 0.96,
       }),
@@ -602,15 +600,17 @@ export function IngredientSet({ itemRefs }: { itemRefs: React.MutableRefObject<(
       }),
       slate: new THREE.MeshStandardMaterial({ color: '#261a16', roughness: 0.85, metalness: 0.1 }),
       brownSugar: new THREE.MeshStandardMaterial({
-        map: brownSugarMaps.map,
-        normalMap: brownSugarMaps.normalMap,
+        color: '#a55c24',
+        map: powderMaps.map,
+        normalMap: powderMaps.normalMap,
         normalScale: new THREE.Vector2(1.15, 1.15),
-        roughnessMap: brownSugarMaps.roughnessMap,
+        roughnessMap: powderMaps.roughnessMap,
         roughness: 0.75,
       }),
       whiteSugar: new THREE.MeshPhysicalMaterial({
-        map: sugarMaps.map,
-        normalMap: sugarMaps.normalMap,
+        color: '#fffcf6',
+        map: powderMaps.map,
+        normalMap: powderMaps.normalMap,
         normalScale: new THREE.Vector2(0.9, 0.9),
         roughness: 0.42,
         clearcoat: 0.4,
@@ -626,8 +626,9 @@ export function IngredientSet({ itemRefs }: { itemRefs: React.MutableRefObject<(
         envMapIntensity: 1.55,
       }),
       cocoa: new THREE.MeshStandardMaterial({
-        map: cocoaMaps.map,
-        normalMap: cocoaMaps.normalMap,
+        color: '#3b180f',
+        map: powderMaps.map,
+        normalMap: powderMaps.normalMap,
         normalScale: new THREE.Vector2(0.95, 0.95),
         roughness: 0.98,
       }),
@@ -655,7 +656,7 @@ export function IngredientSet({ itemRefs }: { itemRefs: React.MutableRefObject<(
       vanillaPod: new THREE.MeshPhysicalMaterial({ color: '#1b0b05', roughness: 0.35, clearcoat: 0.35 }),
       ceramic: new THREE.MeshPhysicalMaterial({ color: '#efe3d0', roughness: 0.28, clearcoat: 0.55 }),
     }),
-    [flourMaps, brownSugarMaps, sugarMaps, cocoaMaps, chocMaps],
+    [powderMaps, chocMaps],
   )
 
   useEffect(() => {

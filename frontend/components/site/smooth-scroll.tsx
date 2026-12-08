@@ -35,10 +35,9 @@ export function SmoothScroll() {
 
   useEffect(() => {
     scrollToTop()
-    const raf = requestAnimationFrame(() => {
-      if (ScrollTrigger.getAll().length > 0) ScrollTrigger.refresh()
-    })
-    return () => cancelAnimationFrame(raf)
+    if (ScrollTrigger.getAll().length === 0) return
+    const timer = window.setTimeout(() => ScrollTrigger.refresh(), 60)
+    return () => window.clearTimeout(timer)
   }, [pathname])
 
   return null

@@ -48,14 +48,22 @@ export default function SceneCanvas({
   const [dpr, setDpr] = useState(1.35)
 
   useEffect(() => {
-    let raf = 0
+    let raf1 = 0
+    let raf2 = 0
     if (priority) {
-      // Let Next.js commit the page transition & paint first before compiling WebGL shaders
-      raf = requestAnimationFrame(() => setMounted(true))
+      // Yield two animation frames so Next.js route transition and HUD paint finish instantaneously before WebGL init
+      raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => setMounted(true))
+      })
     }
 
     const el = containerRef.current
-    if (!el) return () => cancelAnimationFrame(raf)
+    if (!el) {
+      return () => {
+        cancelAnimationFrame(raf1)
+        cancelAnimationFrame(raf2)
+      }
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -66,7 +74,8 @@ export default function SceneCanvas({
     )
     observer.observe(el)
     return () => {
-      cancelAnimationFrame(raf)
+      cancelAnimationFrame(raf1)
+      cancelAnimationFrame(raf2)
       observer.disconnect()
     }
   }, [priority])

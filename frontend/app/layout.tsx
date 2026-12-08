@@ -6,6 +6,7 @@ import { CustomCursor } from '@/components/site/custom-cursor'
 import { Loader } from '@/components/site/loader'
 import { Header } from '@/components/site/header'
 import { Footer } from '@/components/site/footer'
+import { HideOnRoute } from '@/components/site/footer-visibility'
 import { ScrollTop } from '@/components/site/scroll-top'
 import { site } from '@/lib/site'
 import './globals.css'
@@ -62,7 +63,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <Header />
         <main id="main">{children}</main>
-        <Footer />
+        <HideOnRoute pathPrefix="/how-we-make">
+          <Footer />
+        </HideOnRoute>
         <ScrollTop />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>

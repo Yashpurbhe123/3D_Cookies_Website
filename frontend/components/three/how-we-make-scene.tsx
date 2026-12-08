@@ -21,10 +21,11 @@ import {
 import {
   createChipGeometry,
   createChocolateChunkGeometry,
+  createCookieChunkGeometries,
   createSaltFlakeGeometry,
   createTeardropGeometry,
 } from './geometry'
-import { getCookieMaps } from './textures'
+import { getCookieMaps, getPowderMaps } from './textures'
 import { cookies } from '@/lib/products'
 import { easeInOut, easeOut, segment } from './noise'
 import { useIsMobile } from '@/lib/use-media'
@@ -128,8 +129,30 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
   const saltGeo = useMemo(() => createSaltFlakeGeometry(), [])
   const dropGeo = useMemo(() => createTeardropGeometry(), [])
 
-  const doughMaps = useMemo(() => getCookieMaps('#bc8856', '#8a5228', 2.4, true), [])
-  const batterMaps = useMemo(() => getCookieMaps('#efe1ca', '#bf9f77', 3.1, false), [])
+  const doughMaps = useMemo(() => getPowderMaps(), [])
+  const bakedCookieMaps = useMemo(
+    () => getCookieMaps(cookies[0].look.dough, cookies[0].look.edge, 2.4, false),
+    [],
+  )
+  const sharedBakedChunks = useMemo(
+    () => createCookieChunkGeometries(2.4, cookies[0].look.dough, cookies[0].look.edge, 'low'),
+    [],
+  )
+  const bakedCookieMat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        map: bakedCookieMaps.map,
+        normalMap: bakedCookieMaps.normalMap,
+        normalScale: new THREE.Vector2(1.15, 1.15),
+        roughnessMap: bakedCookieMaps.roughnessMap,
+        roughness: 0.94,
+        aoMap: bakedCookieMaps.aoMap,
+        aoMapIntensity: 0.78,
+        vertexColors: true,
+        envMapIntensity: 0.85,
+      }),
+    [bakedCookieMaps],
+  )
 
   const creamStreamGeo = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3([
@@ -144,25 +167,23 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
   const batterMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#ffffff',
-        map: batterMaps.map,
-        normalMap: batterMaps.normalMap,
+        color: '#efe1ca',
+        map: doughMaps.map,
+        normalMap: doughMaps.normalMap,
         normalScale: new THREE.Vector2(0.85, 0.85),
-        roughnessMap: batterMaps.roughnessMap,
+        roughnessMap: doughMaps.roughnessMap,
         roughness: 0.72,
       }),
-    [batterMaps],
+    [doughMaps],
   )
   const doughBallMat = useMemo(
     () =>
       new THREE.MeshStandardMaterial({
-        color: '#ffffff',
+        color: '#bc8856',
         map: doughMaps.map,
         normalMap: doughMaps.normalMap,
         normalScale: new THREE.Vector2(1.15, 1.15),
         roughnessMap: doughMaps.roughnessMap,
-        aoMap: doughMaps.aoMap,
-        aoMapIntensity: 0.7,
         roughness: 0.84,
       }),
     [doughMaps],
@@ -224,6 +245,8 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
       saltGeo.dispose()
       dropGeo.dispose()
       creamStreamGeo.dispose()
+      sharedBakedChunks.forEach((chunk) => chunk.geometry.dispose())
+      bakedCookieMat.dispose()
       batterMat.dispose()
       doughBallMat.dispose()
       saltMat.dispose()
@@ -232,16 +255,16 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
       vanillaMat.dispose()
       brassMat.dispose()
     }
-  }, [doughGeo, chipGeo, chunkGeo, saltGeo, dropGeo, creamStreamGeo, batterMat, doughBallMat, saltMat, chocMat, creamMat, vanillaMat, brassMat])
+  }, [doughGeo, chipGeo, chunkGeo, saltGeo, dropGeo, creamStreamGeo, sharedBakedChunks, bakedCookieMat, batterMat, doughBallMat, saltMat, chocMat, creamMat, vanillaMat, brassMat])
 
   // Pre-allocated scratch math objects (zero allocations inside useFrame)
   const scratchPos = useMemo(() => new THREE.Vector3(), [])
   const scratchLook = useMemo(() => new THREE.Vector3(), [])
   const scratchLookB = useMemo(() => new THREE.Vector3(), [])
-  const scratchColorA = useMemo(() => new THREE.Color('#ffffff'), [])
-  const scratchColorB = useMemo(() => new THREE.Color('#c89566'), [])
-  const scratchRawBall = useMemo(() => new THREE.Color('#ffffff'), [])
-  const scratchBakedBall = useMemo(() => new THREE.Color('#cc9262'), [])
+  const scratchColorA = useMemo(() => new THREE.Color('#efe1ca'), [])
+  const scratchColorB = useMemo(() => new THREE.Color('#a46f40'), [])
+  const scratchRawBall = useMemo(() => new THREE.Color('#bc8b5c'), [])
+  const scratchBakedBall = useMemo(() => new THREE.Color('#864e27'), [])
   const heroSpinAccum = useRef(0)
 
   useFrame((state, delta) => {
@@ -691,7 +714,7 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
         />
       </group>
 
-      {/* Unified 5 Baked Cookie Meshes (gliding seamlessly from Oven Tray -> Ceramic Platter) */}
+      {/* Unified 5 Baked Cookie Meshes (sharing one baked geometry template for instant page load) */}
       <group ref={bakedFiveGroup} visible={false}>
         {TRAY_SPOTS.map((_, i) => (
           <group
@@ -700,7 +723,16 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
               bakedCookieRefs.current[i] = el
             }}
           >
-            <Cookie look={cookies[i % 2 === 0 ? 0 : 2].look} seed={2.4 + i * 0.9} detail="low" />
+            <group rotation={[0, i * 1.25, 0]}>
+              {sharedBakedChunks.map((chunk, ci) => (
+                <mesh key={ci} geometry={chunk.geometry} material={bakedCookieMat} castShadow receiveShadow />
+              ))}
+              <mesh position={[0.18, 0.25, 0.14]} rotation={[0.15, 0.4, -0.1]} scale={1.3} geometry={chipGeo} material={chocMat} />
+              <mesh position={[-0.22, 0.23, -0.18]} rotation={[-0.2, 1.1, 0.15]} scale={1.45} geometry={chunkGeo} material={chocMat} />
+              <mesh position={[-0.12, 0.24, 0.28]} rotation={[0.25, -0.6, 0.12]} scale={1.2} geometry={chipGeo} material={chocMat} />
+              <mesh position={[0.28, 0.21, -0.22]} rotation={[-0.15, 2.0, -0.2]} scale={1.35} geometry={chunkGeo} material={chocMat} />
+              <mesh position={[0.02, 0.29, -0.02]} rotation={[0.05, 0.7, -0.08]} scale={1.1} geometry={saltGeo} material={saltMat} />
+            </group>
           </group>
         ))}
       </group>

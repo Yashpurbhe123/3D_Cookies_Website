@@ -109,7 +109,7 @@ export function Header() {
                         <motion.span
                           layoutId="nav-active-line"
                           className="absolute right-2.5 bottom-0 left-2.5 flex flex-col items-center"
-                          transition={{ type: 'spring', stiffness: 520, damping: 36, mass: 0.7 }}
+                          transition={{ duration: 0.14, ease: [0.16, 1, 0.3, 1] }}
                         >
                           <span className="h-[2.5px] w-full rounded-full bg-gradient-to-r from-caramel/70 via-cream to-caramel/70 shadow-[0_0_12px_var(--caramel)]" />
                         </motion.span>
