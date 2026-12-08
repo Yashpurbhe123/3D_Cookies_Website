@@ -13,3 +13,4 @@ function SceneLoading() {
 export const LazyHeroScene = dynamic(() => import('./hero-scene'), { ssr: false, loading: SceneLoading })
 export const LazyProductScene = dynamic(() => import('./product-scene'), { ssr: false, loading: SceneLoading })
 export const LazySignatureScene = dynamic(() => import('./signature-scene'), { ssr: false, loading: SceneLoading })
+export const LazyHowWeMakeScene = dynamic(() => import('./how-we-make-scene'), { ssr: false, loading: SceneLoading })

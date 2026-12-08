@@ -19,6 +19,7 @@ export const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Cookies', href: '/cookies' },
   { label: 'Brownies', href: '/brownies' },
+  { label: 'How We Make', href: '/how-we-make' },
   { label: 'About Us', href: '/about' },
   { label: 'Gallery', href: '/gallery' },
   { label: 'Contact', href: '/contact' },

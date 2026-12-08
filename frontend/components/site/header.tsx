@@ -54,16 +54,16 @@ export function Header() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.05, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className={cn(
-          'mx-auto transition-[max-width,padding] duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]',
-          scrolled ? 'max-w-6xl px-3 pt-3 sm:px-5' : 'max-w-7xl px-4 pt-3.5 sm:px-6 md:px-8 md:pt-4',
+          'mx-auto max-w-[94rem] transition-[padding] duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]',
+          scrolled ? 'px-3 pt-2.5 sm:px-5 lg:px-6' : 'px-3 pt-3 sm:px-5 lg:px-6 md:pt-3.5',
         )}
       >
         <div
           className={cn(
-            'relative flex items-center justify-between gap-4 overflow-hidden transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            'relative flex items-center justify-between gap-3 overflow-hidden transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]',
             scrolled
-              ? 'luxury-panel rounded-2xl border border-caramel/40 bg-cocoa/92 px-4 py-2.5 backdrop-blur-2xl sm:px-5'
-              : 'rounded-2xl border border-cream/15 bg-gradient-to-b from-cocoa/90 to-cocoa/60 px-4 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-6 sm:py-3',
+              ? 'luxury-panel rounded-2xl border border-caramel/40 bg-cocoa/92 px-4 py-2 backdrop-blur-2xl sm:px-5'
+              : 'rounded-2xl border border-cream/15 bg-gradient-to-b from-cocoa/90 to-cocoa/60 px-4 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-6',
           )}
         >
           {/* Left: Brand */}
@@ -71,7 +71,7 @@ export function Header() {
 
           {/* Center: Bold editorial navigation with dual-layer roll hover & strong active bar */}
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-1 xl:gap-2">
+            <ul className="flex items-center gap-0.5 xl:gap-1.5">
               {primaryLinks.map((link, idx) => {
                 const active = isActive(pathname, link.href)
                 return (
@@ -80,7 +80,7 @@ export function Header() {
                       href={link.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'group relative flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold tracking-[0.03em] transition-colors duration-200',
+                        'group relative flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-[13px] font-bold tracking-[0.02em] whitespace-nowrap transition-colors duration-200 xl:px-3.5 xl:text-sm',
                         active ? 'bg-caramel/15 text-cream' : 'text-cream/80 hover:bg-cream/5 hover:text-cream',
                       )}
                     >
@@ -122,10 +122,10 @@ export function Header() {
           </nav>
 
           {/* Right: Bold Pure Veg tag + Solid Caramel Order CTA + Mobile Toggle */}
-          <div className="flex items-center gap-2.5 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             {/* Tablet quick collection links */}
-            <div className="hidden items-center gap-1.5 md:flex lg:hidden">
-              {['/cookies', '/brownies'].map((href) => {
+            <div className="hidden items-center gap-1 md:flex lg:hidden">
+              {['/cookies', '/brownies', '/how-we-make'].map((href) => {
                 const link = primaryLinks.find((l) => l.href === href)!
                 const active = isActive(pathname, href)
                 return (
@@ -133,7 +133,7 @@ export function Header() {
                     key={href}
                     href={href}
                     className={cn(
-                      'relative rounded-lg px-3 py-1.5 text-xs font-bold tracking-wide transition-colors',
+                      'relative rounded-lg px-2.5 py-1.5 text-xs font-bold tracking-wide whitespace-nowrap transition-colors',
                       active ? 'bg-caramel/15 text-caramel' : 'text-cream/85 hover:text-cream',
                     )}
                   >
@@ -145,10 +145,10 @@ export function Header() {
             </div>
 
             <span
-              className="hidden items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-950/45 px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-emerald-200 uppercase xl:inline-flex"
+              className="hidden items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-950/45 px-3 py-1 text-[10px] font-bold tracking-[0.14em] whitespace-nowrap text-emerald-200 uppercase xl:inline-flex"
               title="100% Eggless & Pure Veg"
             >
-              <VegMark className="size-3" />
+              <VegMark className="size-3 shrink-0" />
               <span>Pure Veg</span>
             </span>
 
@@ -156,7 +156,7 @@ export function Header() {
               href="/contact"
               aria-current={contactActive ? 'page' : undefined}
               className={cn(
-                'group hidden items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold tracking-wider uppercase shadow-[0_8px_24px_rgba(209,148,87,0.3)] transition-all duration-300 sm:inline-flex',
+                'group hidden shrink-0 items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold tracking-wider whitespace-nowrap uppercase shadow-[0_8px_24px_rgba(209,148,87,0.3)] transition-all duration-300 sm:inline-flex',
                 contactActive
                   ? 'border-cream bg-cream text-cocoa'
                   : 'border-caramel bg-caramel text-cocoa hover:border-cream hover:bg-cream',

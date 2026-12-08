@@ -7,7 +7,7 @@ export function Logo({ className, onClick, compact = false }: { className?: stri
       href="/"
       onClick={onClick}
       aria-label="SWEET BITE home"
-      className={cn('group inline-flex items-center gap-2.5 sm:gap-3 text-cream', className)}
+      className={cn('group inline-flex shrink-0 items-center gap-2.5 text-cream sm:gap-3', className)}
     >
       <span
         aria-hidden="true"
@@ -17,12 +17,12 @@ export function Logo({ className, onClick, compact = false }: { className?: stri
         <span className="absolute -top-1 -right-1 size-3.5 rounded-full bg-cocoa" />
         <span className="absolute bottom-1.5 left-1.5 size-1 rounded-full bg-cocoa/65" />
       </span>
-      <span className="flex flex-col leading-none">
-        <span className="font-serif text-lg font-bold tracking-tight sm:text-xl">
+      <span className="flex shrink-0 flex-col leading-none">
+        <span className="font-serif text-lg font-bold tracking-tight whitespace-nowrap sm:text-xl">
           SWEET<span className="font-bold text-caramel italic"> BITE</span>
         </span>
         {!compact && (
-          <span className="hidden text-[9px] font-bold tracking-[0.28em] text-cream/65 uppercase sm:block">
+          <span className="hidden text-[9px] font-bold tracking-[0.28em] whitespace-nowrap text-cream/65 uppercase sm:block">
             Artisan Bakery
           </span>
         )}
