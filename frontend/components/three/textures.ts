@@ -54,9 +54,12 @@ function heightToNormal(height: Float32Array, size: number, strength: number, wr
   return out
 }
 
+const _tmpRgb = { r: 0, g: 0, b: 0 }
+
 function hexToRgb(hex: string): [number, number, number] {
   const c = new THREE.Color(hex)
-  return [c.r, c.g, c.b]
+  c.getRGB(_tmpRgb, THREE.SRGBColorSpace)
+  return [_tmpRgb.r, _tmpRgb.g, _tmpRgb.b]
 }
 
 function writeRgb(buf: Uint8Array, idx: number, r: number, g: number, b: number) {
@@ -81,7 +84,7 @@ export function getCookieMaps(doughHex: string, edgeHex: string, _seed: number, 
 
   const [dr, dg, db] = hexToRgb(doughHex)
   const [er, eg, eb] = hexToRgb(edgeHex)
-  const warmPeak: [number, number, number] = [Math.min(1, dr * 1.24 + 0.09), Math.min(1, dg * 1.17 + 0.06), Math.min(1, db * 1.08 + 0.03)]
+  const warmPeak: [number, number, number] = [Math.min(1, dr * 1.16 + 0.06), Math.min(1, dg * 1.16 + 0.06), Math.min(1, db * 1.15 + 0.05)]
 
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {

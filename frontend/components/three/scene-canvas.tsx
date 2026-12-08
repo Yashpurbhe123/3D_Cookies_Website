@@ -83,7 +83,7 @@ export default function SceneCanvas({
     <div ref={containerRef} className={cn('relative', className)} role={label ? 'img' : undefined} aria-label={label}>
       {mounted ? (
         <Canvas
-          shadows
+          shadows="percentage"
           frameloop={visible ? 'always' : 'never'}
           dpr={[1, isMobile ? Math.min(dpr, 1.25) : Math.min(dpr, 1.5)]}
           camera={camera}

@@ -38,7 +38,7 @@ export const cookies: Cookie[] = [
       'Brown-butter dough, crisp golden edges and a soft centre studded with pools of dark chocolate, finished with a pinch of flaky salt.',
     notes: ['Brown butter', 'Dark chocolate', 'Sea salt'],
     image: '/images/classic-chocolate-chip.png',
-    look: { dough: '#c9894a', edge: '#8a4f22', chips: '#2a120a', chipStyle: 'pools' },
+    look: { dough: '#9c6c44', edge: '#5c371e', chips: '#200f08', chipStyle: 'pools' },
   },
   {
     category: 'cookie',
@@ -49,7 +49,7 @@ export const cookies: Cookie[] = [
       'A deep cocoa dough folded with dark chocolate chunks that melt into glossy ribbons with every warm bite.',
     notes: ['Dutch cocoa', 'Dark chunks', 'Fudgy centre'],
     image: '/images/double-chocolate-cookie.png',
-    look: { dough: '#4a2617', edge: '#2b140c', chips: '#1a0a05', chipStyle: 'chunks' },
+    look: { dough: '#4a2b1d', edge: '#2a160c', chips: '#160905', chipStyle: 'chunks' },
   },
   {
     category: 'cookie',
@@ -60,7 +60,7 @@ export const cookies: Cookie[] = [
       'Hand-chopped milk and dark chocolate in generous chunks, baked thick so the middle stays gooey.',
     notes: ['Milk chocolate', 'Dark chocolate', 'Thick-baked'],
     image: '/images/choco-chunk-cookie.png',
-    look: { dough: '#d19656', edge: '#94582a', chips: '#3a1a0d', chipStyle: 'chunks' },
+    look: { dough: '#a5754b', edge: '#633c20', chips: '#2b140a', chipStyle: 'chunks' },
   },
   {
     category: 'cookie',
@@ -82,7 +82,7 @@ export const cookies: Cookie[] = [
       'Toffee pieces baked into a buttery dough, crowned with a drizzle of salted caramel for a crisp-then-chewy bite.',
     notes: ['Salted caramel', 'Toffee', 'Butter'],
     image: '/images/caramel-crunch-cookie.png',
-    look: { dough: '#d9a05e', edge: '#9a5c26', chips: '#b8692a', chipStyle: 'chips' },
+    look: { dough: '#ad7b4a', edge: '#6e4522', chips: '#a65e20', chipStyle: 'chips' },
   },
 ]
 

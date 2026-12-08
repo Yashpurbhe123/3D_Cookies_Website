@@ -20,11 +20,13 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
   const brownieRef = useRef<THREE.Group>(null)
   const chipsRef = useRef<THREE.Group>(null)
   const lookAt = useRef(new THREE.Vector3())
+  const smoothP = useRef(0)
   const px = useRef(0)
   const py = useRef(0)
 
   useFrame((state, delta) => {
-    const p = progress.current
+    smoothP.current = THREE.MathUtils.damp(smoothP.current, progress.current, 6, delta)
+    const p = smoothP.current
     const cam = state.camera as THREE.PerspectiveCamera
 
     px.current = THREE.MathUtils.damp(px.current, state.pointer.x, 3, delta)
@@ -74,19 +76,19 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
           look={cookies[2].look}
           seed={3.1}
           detail={isMobile ? 'low' : 'high'}
-          getBreak={() => segment(progress.current, 0.4, 0.56)}
+          getBreak={() => segment(smoothP.current, 0.4, 0.56)}
         />
       </group>
       <group ref={brownieRef} position={[0, BROWNIE_Y, 0]}>
         <Brownie
           look={brownies[3].look}
           detail={isMobile ? 'low' : 'high'}
-          getSplit={() => segment(progress.current, 0.84, 0.98)}
+          getSplit={() => segment(smoothP.current, 0.84, 0.98)}
         />
         <ChocolateRibbon
           radius={1.9}
           height={1.4}
-          getProgress={() => segment(progress.current, 0.72, 0.95)}
+          getProgress={() => segment(smoothP.current, 0.72, 0.95)}
           drops={false}
         />
       </group>

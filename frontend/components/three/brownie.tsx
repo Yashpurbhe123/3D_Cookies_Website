@@ -394,23 +394,26 @@ export function Brownie({ look, detail = 'high', getSplit, interactive = false, 
     if (getSplit) {
       s = getSplit()
     } else {
-      internal.current = THREE.MathUtils.damp(internal.current, split.current ? 1 : 0, 4.5, delta)
+      internal.current = THREE.MathUtils.damp(internal.current, split.current ? 1 : 0, 4.0, delta)
       s = internal.current
     }
     const e = easeOut(Math.min(1, Math.max(0, s)))
-    const gap = e * 0.56
+    const gap = e * 0.58
+    const t = state.clock.elapsedTime
 
     if (interactive && rootRef.current) {
-      hoverAmt.current = THREE.MathUtils.damp(hoverAmt.current, hovered.current ? 1 : 0, 7, delta)
-      rootRef.current.scale.setScalar(1 + hoverAmt.current * 0.035)
-      rootRef.current.position.y = hoverAmt.current * 0.055
+      hoverAmt.current = THREE.MathUtils.damp(hoverAmt.current, hovered.current ? 1 : 0, 6.5, delta)
+      rootRef.current.scale.setScalar(1 + hoverAmt.current * 0.04)
+      rootRef.current.position.y = hoverAmt.current * 0.06
     }
 
     if (leftRef.current && rightRef.current) {
-      leftRef.current.position.x = -BROWNIE_W / 4 - gap / 2
-      rightRef.current.position.x = BROWNIE_W / 4 + gap / 2
-      leftRef.current.rotation.z = e * 0.11
-      rightRef.current.rotation.z = -e * 0.11
+      const bobL = Math.sin(t * 1.35) * 0.02 * e
+      const bobR = Math.sin(t * 1.35 + Math.PI * 0.85) * 0.02 * e
+      leftRef.current.position.set(-BROWNIE_W / 4 - gap / 2, bobL, 0)
+      rightRef.current.position.set(BROWNIE_W / 4 + gap / 2, bobR, 0)
+      leftRef.current.rotation.z = e * 0.115
+      rightRef.current.rotation.z = -e * 0.115
     }
 
     if (moltenCoreRef.current) {

@@ -75,6 +75,7 @@ export function ChocolateRibbon({
   const groupRef = useRef<THREE.Group>(null)
   const dropRefs = useRef<(THREE.Mesh | null)[]>([])
   const pour = useRef(0)
+  const smoothPour = useRef(0)
   const total = geometry.index ? geometry.index.count : 0
 
   useEffect(() => {
@@ -86,18 +87,22 @@ export function ChocolateRibbon({
   }, [geometry, material, dropGeometry])
 
   useFrame((state, delta) => {
-    let p: number
+    let targetP: number
     if (getProgress) {
-      p = getProgress()
+      targetP = getProgress()
     } else {
       pour.current = animate ? Math.min(1, pour.current + delta * 0.45) : 1
-      p = pour.current
+      targetP = pour.current
     }
+    smoothPour.current = THREE.MathUtils.damp(smoothPour.current, targetP, 7, delta)
+    const p = smoothPour.current
     const ring = RADIAL * 6
     geometry.setDrawRange(0, Math.floor((p * total) / ring) * ring)
-    if (groupRef.current && animate) groupRef.current.rotation.y += delta * 0.12
-
     const t = state.clock.elapsedTime
+    if (groupRef.current && animate) {
+      groupRef.current.rotation.y += delta * 0.14
+      groupRef.current.position.y = Math.sin(t * 0.85) * 0.045
+    }
     dropRefs.current.forEach((mesh, i) => {
       if (!mesh) return
       const d = dropData[i]

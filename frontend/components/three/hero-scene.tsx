@@ -43,11 +43,11 @@ function MouseFollow({
       delta,
     )
 
-    const idleSpin = animate ? Math.sin(state.clock.elapsedTime * 0.45) * 0.12 : 0
+    const idleSpin = animate ? Math.sin(state.clock.elapsedTime * 0.4) * 0.18 + state.clock.elapsedTime * 0.06 : 0
     const targetY = (animate ? state.pointer.x * 0.55 : 0) + (1 - e) * -2.0 + idleSpin
     const targetX = animate ? -state.pointer.y * 0.3 : 0
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, targetY, 3, delta)
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, 0.5 + targetX, 3, delta)
+    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, targetY, 3.2, delta)
+    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, 0.5 + targetX, 3.2, delta)
 
     if (animate) {
       camera.position.x = THREE.MathUtils.damp(camera.position.x, state.pointer.x * 0.18, 2.4, delta)

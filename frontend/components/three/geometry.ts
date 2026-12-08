@@ -94,13 +94,13 @@ export function createCookieChunkGeometries(seed: number, _dough: string, _edge:
   const NW_T = detail === 'high' ? 7 : 5
   const NW_R = detail === 'high' ? 18 : 12
 
-  // Neutral white-to-toasted-amber shading multipliers (true dough color comes from PBR albedo map)
+  // Neutral white-to-coffee-brown shading multipliers (true dough color comes from PBR albedo map)
   const peakShade = new THREE.Color('#ffffff')
-  const baseShade = new THREE.Color('#f7efe6')
-  const toastEdgeShade = new THREE.Color('#b6845a')
-  const crackShade = new THREE.Color('#7a5338')
-  const interiorEdgeShade = new THREE.Color('#c89c72')
-  const interiorCenterShade = new THREE.Color('#fff4e4')
+  const baseShade = new THREE.Color('#f7f2eb')
+  const toastEdgeShade = new THREE.Color('#b08b6a')
+  const crackShade = new THREE.Color('#704f36')
+  const interiorEdgeShade = new THREE.Color('#c49f7b')
+  const interiorCenterShade = new THREE.Color('#f8ecdc')
 
   const v = new THREE.Vector3()
   const c = new THREE.Color()

@@ -8,6 +8,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { navLinks, site } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import { Logo } from './logo'
+import { VegMark } from './veg-badge'
 
 function isActive(pathname: string, href: string) {
   return href === '/' ? pathname === '/' : pathname.startsWith(href)
@@ -20,10 +21,10 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 28, restDelta: 0.001 })
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 26, restDelta: 0.001 })
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28)
+    const onScroll = () => setScrolled(window.scrollY > 36)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -49,28 +50,29 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <motion.div
-        initial={{ y: -24, opacity: 0 }}
+        initial={{ y: -20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.25, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ delay: 0.15, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className={cn(
-          'mx-auto max-w-7xl px-4 transition-all duration-500 sm:px-6 md:px-8',
-          scrolled ? 'pt-3' : 'pt-4 md:pt-5',
+          'mx-auto transition-[max-width,padding] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+          scrolled ? 'max-w-6xl px-3 pt-3 sm:px-5' : 'max-w-7xl px-4 pt-3.5 sm:px-6 md:px-8 md:pt-4',
         )}
       >
         <div
           className={cn(
-            'relative flex items-center justify-between gap-4 overflow-hidden rounded-full border px-3.5 py-2 transition-all duration-500 sm:px-5 sm:py-2.5',
+            'relative flex items-center justify-between gap-4 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
             scrolled
-              ? 'border-caramel/25 bg-cocoa/85 shadow-[0_18px_48px_rgba(0,0,0,0.55)] backdrop-blur-2xl'
-              : 'border-cream/12 bg-cocoa/55 shadow-[0_10px_32px_rgba(0,0,0,0.3)] backdrop-blur-xl',
+              ? 'luxury-panel rounded-2xl border border-caramel/40 bg-cocoa/92 px-4 py-2.5 backdrop-blur-2xl sm:px-5'
+              : 'rounded-2xl border border-cream/15 bg-gradient-to-b from-cocoa/90 to-cocoa/60 px-4 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-6 sm:py-3',
           )}
         >
+          {/* Left: Brand */}
           <Logo onClick={() => setOpen(false)} />
 
-          {/* Desktop centered pill navigation */}
+          {/* Center: Bold editorial navigation with dual-layer roll hover & strong active bar */}
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-0.5 rounded-full border border-cream/10 bg-chocolate/75 p-1">
-              {primaryLinks.map((link) => {
+            <ul className="flex items-center gap-1 xl:gap-2">
+              {primaryLinks.map((link, idx) => {
                 const active = isActive(pathname, link.href)
                 return (
                   <li key={link.href}>
@@ -78,18 +80,40 @@ export function Header() {
                       href={link.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'relative block rounded-full px-4 py-1.5 text-[13px] font-medium tracking-wide transition-colors duration-300',
-                        active ? 'text-cocoa' : 'text-cream/75 hover:text-cream',
+                        'group relative flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold tracking-[0.03em] transition-colors duration-300',
+                        active ? 'bg-caramel/15 text-cream' : 'text-cream/80 hover:bg-cream/5 hover:text-cream',
                       )}
                     >
+                      <span
+                        className={cn(
+                          'font-serif text-[11px] font-bold italic transition-all duration-300',
+                          active ? 'text-caramel opacity-100' : 'text-caramel/75 opacity-0 group-hover:opacity-100',
+                        )}
+                      >
+                        0{idx + 1}
+                      </span>
+
+                      <span className="relative block h-5 overflow-hidden">
+                        <span className="block leading-5 font-bold transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                          {link.label}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="block leading-5 font-serif font-bold text-caramel italic transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+                        >
+                          {link.label}
+                        </span>
+                      </span>
+
                       {active && (
                         <motion.span
-                          layoutId="nav-active"
-                          className="absolute inset-0 -z-0 rounded-full bg-caramel shadow-[0_2px_10px_rgba(198,139,82,0.35)]"
-                          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                        />
+                          layoutId="nav-active-line"
+                          className="absolute right-2.5 bottom-0 left-2.5 flex flex-col items-center"
+                          transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                        >
+                          <span className="h-[2.5px] w-full rounded-full bg-gradient-to-r from-caramel/70 via-cream to-caramel/70 shadow-[0_0_12px_var(--caramel)]" />
+                        </motion.span>
                       )}
-                      <span className="relative z-10">{link.label}</span>
                     </Link>
                   </li>
                 )
@@ -97,10 +121,10 @@ export function Header() {
             </ul>
           </nav>
 
-          {/* Right action group */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Right: Bold Pure Veg tag + Solid Caramel Order CTA + Mobile Toggle */}
+          <div className="flex items-center gap-2.5 sm:gap-3">
             {/* Tablet quick collection links */}
-            <div className="hidden items-center gap-1 md:flex lg:hidden">
+            <div className="hidden items-center gap-1.5 md:flex lg:hidden">
               {['/cookies', '/brownies'].map((href) => {
                 const link = primaryLinks.find((l) => l.href === href)!
                 const active = isActive(pathname, href)
@@ -109,35 +133,39 @@ export function Header() {
                     key={href}
                     href={href}
                     className={cn(
-                      'rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors',
-                      active ? 'bg-caramel text-cocoa' : 'text-cream/80 hover:bg-cream/10 hover:text-cream',
+                      'relative rounded-lg px-3 py-1.5 text-xs font-bold tracking-wide transition-colors',
+                      active ? 'bg-caramel/15 text-caramel' : 'text-cream/85 hover:text-cream',
                     )}
                   >
                     {link.label}
+                    {active && <span className="absolute right-2 bottom-0 left-2 h-[2px] rounded-full bg-caramel" />}
                   </Link>
                 )
               })}
             </div>
 
+            <span
+              className="hidden items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-950/45 px-3 py-1 text-[10px] font-bold tracking-[0.14em] text-emerald-200 uppercase xl:inline-flex"
+              title="100% Eggless & Pure Veg"
+            >
+              <VegMark className="size-3" />
+              <span>Pure Veg</span>
+            </span>
+
             <Link
               href="/contact"
               aria-current={contactActive ? 'page' : undefined}
               className={cn(
-                'group hidden items-center gap-2 rounded-full border py-1.5 pr-1.5 pl-4 text-xs font-semibold tracking-wide transition-all duration-300 sm:inline-flex',
+                'group hidden items-center gap-2 rounded-xl border px-4 py-2 text-xs font-bold tracking-wider uppercase shadow-[0_8px_24px_rgba(209,148,87,0.3)] transition-all duration-300 sm:inline-flex',
                 contactActive
-                  ? 'border-caramel bg-caramel text-cocoa'
-                  : 'border-caramel/40 bg-caramel/12 text-cream hover:border-caramel hover:bg-caramel hover:text-cocoa',
+                  ? 'border-cream bg-cream text-cocoa'
+                  : 'border-caramel bg-caramel text-cocoa hover:border-cream hover:bg-cream',
               )}
             >
-              <span>Order &amp; Contact</span>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'flex size-7 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-45',
-                  contactActive ? 'bg-cocoa text-caramel' : 'bg-caramel text-cocoa',
-                )}
-              >
-                <ArrowUpRight className="size-3.5" />
+              <span>Order</span>
+              <span className="relative flex size-4 items-center justify-center overflow-hidden">
+                <ArrowUpRight className="size-3.5 stroke-[2.5] transition-transform duration-300 group-hover:translate-x-3 group-hover:-translate-y-3" />
+                <ArrowUpRight className="absolute -bottom-3 -left-3 size-3.5 stroke-[2.5] transition-transform duration-300 group-hover:translate-x-3 group-hover:-translate-y-3" />
               </span>
             </Link>
 
@@ -146,18 +174,18 @@ export function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
-              className="flex size-10 items-center justify-center rounded-full border border-cream/15 bg-chocolate/70 text-cream transition-colors hover:border-caramel hover:text-caramel lg:hidden"
+              className="flex size-10 items-center justify-center rounded-xl border border-cream/20 bg-chocolate/80 text-cream transition-colors hover:border-caramel hover:text-caramel lg:hidden"
             >
-              {open ? <X className="size-4.5" aria-hidden="true" /> : <Menu className="size-4.5" aria-hidden="true" />}
+              {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
               <span className="sr-only">{open ? 'Close menu' : 'Open menu'}</span>
             </button>
           </div>
 
-          {/* Subtle scroll progress bar at bottom edge of floating navbar */}
+          {/* Hairline bottom scroll progress thread */}
           <motion.span
             aria-hidden="true"
             style={{ scaleX }}
-            className="pointer-events-none absolute right-6 bottom-0 left-6 h-[1.5px] origin-left bg-gradient-to-r from-caramel/40 via-caramel to-cream/70"
+            className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] origin-left bg-gradient-to-r from-caramel/60 via-caramel to-cream"
           />
         </div>
       </motion.div>
@@ -166,10 +194,10 @@ export function Header() {
         {open && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 -z-10 flex flex-col justify-between overflow-y-auto bg-cocoa/98 px-6 pt-28 pb-10 backdrop-blur-2xl lg:hidden"
           >
             <div
@@ -183,26 +211,26 @@ export function Header() {
                   return (
                     <motion.li
                       key={link.href}
-                      initial={{ y: 24, opacity: 0 }}
+                      initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
-                      transition={{ delay: 0.08 + i * 0.05, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ delay: 0.06 + i * 0.04, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                     >
                       <Link
                         href={link.href}
                         onClick={() => setOpen(false)}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'group flex items-baseline justify-between border-b border-cream/10 py-3 font-serif text-3xl tracking-tight transition-colors sm:text-5xl',
+                          'group flex items-baseline justify-between border-b border-cream/10 py-3 font-serif text-3xl font-bold tracking-tight transition-colors sm:text-5xl',
                           active ? 'text-caramel italic' : 'text-cream hover:text-caramel',
                         )}
                       >
                         <span className="flex items-baseline gap-4">
-                          <span className="font-sans text-xs tracking-[0.2em] text-caramel/70 not-italic">
+                          <span className="font-sans text-xs font-bold tracking-[0.2em] text-caramel/80 not-italic">
                             0{i + 1}
                           </span>
                           {link.label}
                         </span>
-                        <ArrowUpRight className="size-5 text-caramel/60 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+                        <ArrowUpRight className="size-5 text-caramel/75 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                       </Link>
                     </motion.li>
                   )
@@ -211,14 +239,14 @@ export function Header() {
             </nav>
             <div className="relative flex flex-col gap-3 border-t border-cream/10 pt-5 text-sm text-cream/70 sm:flex-row sm:items-end sm:justify-between">
               <div className="flex flex-col gap-1">
-                <p className="font-serif text-base text-cream/90 italic">{site.tagline}</p>
-                <a href={`mailto:${site.contact.email}`} className="text-xs text-cream/60 hover:text-caramel">
+                <p className="font-serif text-base font-bold text-cream/90 italic">{site.tagline}</p>
+                <a href={`mailto:${site.contact.email}`} className="text-xs font-medium text-cream/65 hover:text-caramel">
                   {site.contact.email}
                 </a>
               </div>
               <div className="flex gap-4">
                 {site.socials.map((s) => (
-                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="text-xs font-medium tracking-wider text-caramel uppercase">
+                  <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="text-xs font-bold tracking-wider text-caramel uppercase">
                     {s.label}
                   </a>
                 ))}

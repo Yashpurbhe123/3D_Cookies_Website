@@ -363,33 +363,39 @@ export function Cookie({ look, seed = 2.4, detail = 'high', getBreak, interactiv
     crumbMaterial,
   ])
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     let b: number
     if (getBreak) {
       b = getBreak()
     } else {
       const target = broken.current ? 1 : 0
-      internalBreak.current = THREE.MathUtils.damp(internalBreak.current, target, 5.5, delta)
+      internalBreak.current = THREE.MathUtils.damp(internalBreak.current, target, 4.4, delta)
       b = internalBreak.current
     }
     const eased = easeOut(Math.min(1, Math.max(0, b)))
+    const t = state.clock.elapsedTime
 
     if (interactive && rootRef.current) {
-      hoverAmt.current = THREE.MathUtils.damp(hoverAmt.current, hovered.current ? 1 : 0, 7, delta)
-      rootRef.current.scale.setScalar(1 + hoverAmt.current * 0.035)
-      rootRef.current.position.y = hoverAmt.current * 0.055
+      hoverAmt.current = THREE.MathUtils.damp(hoverAmt.current, hovered.current ? 1 : 0, 6.5, delta)
+      rootRef.current.scale.setScalar(1 + hoverAmt.current * 0.04)
+      rootRef.current.position.y = hoverAmt.current * 0.06
     }
 
     chunks.forEach((piece, i) => {
       const group = pieceRefs.current[i]
       if (!group) return
-      if (eased !== lastBreak.current) {
+      if (eased > 0.005 || eased !== lastBreak.current) {
         const dx = Math.cos(piece.midAngle)
         const dz = Math.sin(piece.midAngle)
-        const spread = 0.44 * eased
-        group.position.set(dx * spread, 0.1 * eased * (1 + (i % 2) * 0.55), dz * spread)
+        const spread = 0.45 * eased
+        const bob = Math.sin(t * 1.45 + i * 2.1) * 0.024 * eased
+        group.position.set(dx * spread, 0.1 * eased * (1 + (i % 2) * 0.55) + bob, dz * spread)
         const tilt = (i % 2 === 0 ? 1 : -1) * 0.24
-        group.rotation.set(dz * tilt * eased, tilt * 0.25 * eased, -dx * tilt * eased)
+        group.rotation.set(
+          dz * tilt * eased + Math.cos(t * 1.1 + i) * 0.025 * eased,
+          tilt * 0.25 * eased,
+          -dx * tilt * eased,
+        )
       }
     })
 
