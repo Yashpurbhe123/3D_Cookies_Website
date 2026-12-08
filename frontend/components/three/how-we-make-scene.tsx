@@ -78,8 +78,8 @@ const CAMERA_KEYS: CameraKeyframe[] = [
   { at: 0.6, pos: [2.15, 1.5, 7.9], look: [0, 0.22, -1.3], fov: 35 },
   { at: 0.7, pos: [1.05, 1.92, 6.25], look: [0, -0.06, 0.1], fov: 34 },
   { at: 0.8, pos: [0, 3.85, 4.1], look: [0, -0.35, 0], fov: 34 },
-  { at: 0.9, pos: [0.2, 0.88, 5.2], look: [0, -0.18, 0], fov: 31 },
-  { at: 1.0, pos: [-0.15, 0.85, 5.1], look: [0, -0.22, 0], fov: 31 },
+  { at: 0.9, pos: [0.18, 0.8, 5.05], look: [0, -0.14, 0], fov: 31 },
+  { at: 1.0, pos: [-0.12, 0.78, 4.9], look: [0, -0.12, 0], fov: 31 },
 ]
 
 function Choreography({ progress, isMobile }: { progress: MutableRefObject<number>; isMobile: boolean }) {
@@ -568,8 +568,8 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
     const heroReveal = easeOut(segment(p, 0.905, 0.955))
     if (finaleGroup.current) {
       finaleGroup.current.visible = p >= 0.902
-      finaleGroup.current.position.set(0, THREE.MathUtils.lerp(-0.1, 0.24, heroReveal), 0)
-      const heroScale = THREE.MathUtils.lerp(0.45, isMobile ? 0.74 : 0.88, heroReveal)
+      finaleGroup.current.position.set(0, THREE.MathUtils.lerp(-0.12, -0.02, heroReveal), 0)
+      const heroScale = THREE.MathUtils.lerp(0.45, isMobile ? 0.78 : 0.94, heroReveal)
       finaleGroup.current.scale.setScalar(heroScale)
     }
     if (heroCookieSpinRef.current && p >= 0.902) {
