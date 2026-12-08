@@ -1,0 +1,59 @@
+import { Analytics } from '@vercel/analytics/next'
+import type { Metadata, Viewport } from 'next'
+import { Fraunces, Manrope } from 'next/font/google'
+import { SmoothScroll } from '@/components/site/smooth-scroll'
+import { CustomCursor } from '@/components/site/custom-cursor'
+import { Loader } from '@/components/site/loader'
+import { Header } from '@/components/site/header'
+import { Footer } from '@/components/site/footer'
+import { site } from '@/lib/site'
+import './globals.css'
+
+const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces', axes: ['opsz', 'SOFT'], display: 'swap' })
+const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
+
+export const metadata: Metadata = {
+  title: {
+    default: `${site.name} — Premium Cookies & Signature Brownies`,
+    template: `%s — ${site.name}`,
+  },
+  description: site.description,
+  openGraph: {
+    title: `${site.name} — ${site.tagline}`,
+    description: site.description,
+    images: ['/images/cookie-stack.png'],
+    type: 'website',
+  },
+  icons: {
+    icon: '/icon.svg',
+  },
+}
+
+export const viewport: Viewport = {
+  colorScheme: 'dark',
+  themeColor: '#170c09',
+  width: 'device-width',
+  initialScale: 1,
+}
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" className={`${fraunces.variable} ${manrope.variable} bg-background`}>
+      <body className="antialiased">
+        <a
+          href="#main"
+          className="sr-only z-[100] rounded-full bg-caramel px-4 py-2 text-cocoa focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+        >
+          Skip to content
+        </a>
+        <Loader />
+        <SmoothScroll />
+        <CustomCursor />
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        {process.env.NODE_ENV === 'production' && <Analytics />}
+      </body>
+    </html>
+  )
+}

@@ -1,0 +1,117 @@
+'use client'
+
+import type { ReactNode } from 'react'
+import Link from 'next/link'
+import { motion, useReducedMotion } from 'motion/react'
+import { ArrowUpRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
+
+const ease = [0.22, 1, 0.36, 1] as const
+
+export function Reveal({
+  children,
+  className,
+  delay = 0,
+  y = 40,
+}: {
+  children: ReactNode
+  className?: string
+  delay?: number
+  y?: number
+}) {
+  const reduced = useReducedMotion()
+  return (
+    <motion.div
+      className={className}
+      initial={reduced ? false : { opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.9, delay, ease }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/** Headline that reveals word by word, sliding up from a mask. */
+export function SplitHeading({
+  text,
+  as: Tag = 'h2',
+  className,
+  delay = 0,
+  animateOnMount = false,
+  italicWords = [],
+}: {
+  text: string
+  as?: 'h1' | 'h2' | 'h3'
+  className?: string
+  delay?: number
+  animateOnMount?: boolean
+  italicWords?: string[]
+}) {
+  const reduced = useReducedMotion()
+  const words = text.split(' ')
+  const trigger = animateOnMount ? { animate: { y: 0 } } : { whileInView: { y: 0 }, viewport: { once: true, margin: '-60px' } }
+  return (
+    <Tag className={cn('font-serif tracking-tight text-balance', className)} aria-label={text}>
+      {words.map((word, i) => (
+        <span key={i} aria-hidden="true" className="inline-block overflow-hidden pb-[0.12em] align-bottom">
+          <motion.span
+            className={cn('inline-block', italicWords.includes(word.replace(/[.,]/g, '')) && 'text-caramel italic')}
+            initial={reduced ? false : { y: '110%' }}
+            {...trigger}
+            transition={{ duration: 1, delay: delay + i * 0.06, ease }}
+          >
+            {word}
+            {i < words.length - 1 && '\u00A0'}
+          </motion.span>
+        </span>
+      ))}
+    </Tag>
+  )
+}
+
+export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <p className={cn('flex items-center gap-3 text-xs font-medium tracking-[0.25em] text-caramel uppercase', className)}>
+      <span aria-hidden="true" className="h-px w-8 bg-caramel" />
+      {children}
+    </p>
+  )
+}
+
+export function CtaLink({
+  href,
+  children,
+  variant = 'solid',
+  className,
+}: {
+  href: string
+  children: ReactNode
+  variant?: 'solid' | 'outline'
+  className?: string
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        'group relative inline-flex h-13 items-center gap-3 overflow-hidden rounded-full pr-2 pl-6 text-sm font-semibold transition-colors',
+        variant === 'solid'
+          ? 'bg-caramel text-cocoa hover:bg-cream'
+          : 'border border-cream/25 text-cream hover:border-caramel hover:text-caramel',
+        className,
+      )}
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className={cn(
+          'flex size-9 items-center justify-center rounded-full transition-transform duration-500 group-hover:rotate-45',
+          variant === 'solid' ? 'bg-cocoa text-caramel' : 'bg-cream/10',
+        )}
+      >
+        <ArrowUpRight className="size-4" />
+      </span>
+    </Link>
+  )
+}

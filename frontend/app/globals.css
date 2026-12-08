@@ -1,0 +1,138 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), 'Fraunces', Georgia, serif;
+
+  --color-cocoa: var(--cocoa);
+  --color-chocolate: var(--chocolate);
+  --color-espresso: var(--espresso);
+  --color-caramel: var(--caramel);
+  --color-cream: var(--cream);
+  --color-vanilla: var(--vanilla);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  color-scheme: dark;
+  --cocoa: #170c09;
+  --chocolate: #29140f;
+  --espresso: #42251c;
+  --caramel: #c68b52;
+  --cream: #fff2df;
+  --vanilla: #f5e6d0;
+
+  --background: var(--cocoa);
+  --foreground: var(--cream);
+  --card: var(--chocolate);
+  --card-foreground: var(--cream);
+  --popover: var(--chocolate);
+  --popover-foreground: var(--cream);
+  --primary: var(--caramel);
+  --primary-foreground: var(--cocoa);
+  --secondary: var(--espresso);
+  --secondary-foreground: var(--cream);
+  --muted: var(--chocolate);
+  --muted-foreground: color-mix(in oklab, var(--cream) 68%, transparent);
+  --accent: var(--espresso);
+  --accent-foreground: var(--cream);
+  --destructive: #e07a5f;
+  --border: color-mix(in oklab, var(--cream) 14%, transparent);
+  --input: color-mix(in oklab, var(--cream) 22%, transparent);
+  --ring: var(--caramel);
+  --radius: 1.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--caramel);
+    color: var(--cocoa);
+  }
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor *,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button {
+    cursor: none !important;
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll-line {
+  animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
