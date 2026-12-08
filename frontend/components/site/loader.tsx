@@ -11,7 +11,7 @@ export function Loader() {
 
   useEffect(() => {
     const seen = typeof window !== 'undefined' && window.sessionStorage.getItem('sb-intro-seen')
-    const delay = reduced ? 120 : seen ? 180 : 900
+    const delay = reduced ? 80 : seen ? 100 : 550
     const id = window.setTimeout(() => {
       setVisible(false)
       try {
@@ -30,7 +30,7 @@ export function Loader() {
           aria-label="Loading SWEET BITE"
           className="fixed inset-0 z-[200] flex flex-col items-center justify-center gap-6 bg-cocoa"
           exit={{ clipPath: 'inset(0 0 100% 0)' }}
-          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+          transition={{ duration: 0.38, ease: [0.76, 0, 0.24, 1] }}
         >
           <p className="flex font-serif text-4xl tracking-tight text-cream sm:text-5xl md:text-7xl" aria-hidden="true">
             {letters.map((letter, i) => (

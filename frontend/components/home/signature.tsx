@@ -45,6 +45,15 @@ export function Signature() {
     { scope: sectionRef },
   )
 
+  const jumpToChapter = (at: number) => {
+    const el = sectionRef.current
+    if (!el) return
+    const sectionTop = el.getBoundingClientRect().top + window.scrollY
+    const distance = Math.max(0, el.offsetHeight - window.innerHeight)
+    const targetY = sectionTop + distance * at + (at > 0 ? 4 : 0)
+    window.scrollTo({ top: targetY, behavior: 'smooth' })
+  }
+
   return (
     <section ref={sectionRef} className="relative h-[380svh] bg-cocoa sm:h-[440svh] md:h-[480svh]" aria-labelledby="signature-title">
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
@@ -80,16 +89,26 @@ export function Signature() {
                 </div>
               ))}
             </div>
-            <div className="hidden items-center gap-4 md:flex">
-              <div className="flex flex-col gap-2">
+            <div className="pointer-events-auto hidden items-center gap-4 md:flex">
+              <div className="flex flex-col gap-2" role="group" aria-label="Signature chapters">
                 {chapters.map((c, i) => (
-                  <span
+                  <button
                     key={c.title}
-                    className={cn(
-                      'size-1.5 rounded-full transition-all duration-300',
-                      i === chapter ? 'scale-125 bg-caramel' : 'bg-cream/20',
-                    )}
-                  />
+                    type="button"
+                    aria-label={`Jump to chapter ${i + 1}: ${c.title}`}
+                    aria-current={i === chapter ? 'step' : undefined}
+                    onClick={() => jumpToChapter(c.at)}
+                    className="group flex items-center justify-end gap-2 py-0.5 focus:outline-none"
+                  >
+                    <span
+                      className={cn(
+                        'block size-2 rounded-full transition-all duration-300',
+                        i === chapter
+                          ? 'scale-125 bg-caramel shadow-[0_0_10px_var(--caramel)]'
+                          : 'bg-cream/25 group-hover:scale-110 group-hover:bg-cream/65',
+                      )}
+                    />
+                  </button>
                 ))}
               </div>
               <span aria-hidden="true" className="relative h-36 w-px overflow-hidden bg-cream/15">

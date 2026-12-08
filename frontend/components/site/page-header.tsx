@@ -17,7 +17,7 @@ export function PageHeader({ eyebrow, title, highlight, intro, image }: {
           text={title}
           italicWords={highlight}
           animateOnMount
-          delay={0.18}
+          delay={0}
           className="max-w-4xl text-4xl leading-[0.96] text-cream sm:text-5xl md:text-7xl lg:text-8xl"
         />
         <p className="max-w-lg text-sm leading-relaxed text-pretty text-cream/75 sm:text-base md:text-lg">{intro}</p>

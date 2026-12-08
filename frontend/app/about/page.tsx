@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { PageHeader } from '@/components/site/page-header'
 import { IntroSection, QualitySection } from '@/components/collection/sections'
 import { ProcessStory } from '@/components/collection/process-story'
+import { CraftMetrics } from '@/components/about/craft-metrics'
+import { EgglessPledge } from '@/components/about/eggless-pledge'
 import { Values } from '@/components/home/values'
 import { FinalCta } from '@/components/site/final-cta'
 
@@ -31,6 +33,7 @@ export default function AboutPage() {
         image="/images/oven-tray.png"
         imageAlt="A tray of freshly baked eggless cookies straight from the oven"
       />
+      <CraftMetrics />
       <Values />
       <ProcessStory
         title="How we work."
@@ -41,6 +44,7 @@ export default function AboutPage() {
           { title: 'Bake to the moment', body: 'Every tray is watched and pulled at its peak, never a minute too long.', image: '/images/oven-tray.png', alt: 'Tray of baked cookies' },
         ]}
       />
+      <EgglessPledge />
       <QualitySection
         title="What we promise."
         highlight={['promise.']}

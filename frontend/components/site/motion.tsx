@@ -12,7 +12,7 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  y = 28,
+  y = 14,
 }: {
   children: ReactNode
   className?: string
@@ -25,8 +25,8 @@ export function Reveal({
       className={className}
       initial={reduced ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.85, delay, ease }}
+      viewport={{ once: true, margin: '-20px' }}
+      transition={{ duration: 0.42, delay, ease }}
     >
       {children}
     </motion.div>
@@ -53,7 +53,7 @@ export function SplitHeading({
   const words = text.split(' ')
   const trigger = animateOnMount
     ? { animate: { y: 0, opacity: 1 } }
-    : { whileInView: { y: 0, opacity: 1 }, viewport: { once: true, margin: '-50px' } }
+    : { whileInView: { y: 0, opacity: 1 }, viewport: { once: true, margin: '-20px' } }
 
   return (
     <Tag className={cn('font-serif tracking-tight text-balance', className)} aria-label={text}>
@@ -64,9 +64,9 @@ export function SplitHeading({
               'inline-block',
               italicWords.includes(word.replace(/[.,]/g, '')) && 'text-gold-gradient pr-[0.06em] italic',
             )}
-            initial={reduced ? false : { y: '108%', opacity: 0 }}
+            initial={reduced ? false : { y: '104%', opacity: 0 }}
             {...trigger}
-            transition={{ duration: 0.9, delay: delay + i * 0.045, ease }}
+            transition={{ duration: 0.42, delay: delay + i * 0.025, ease }}
           >
             {word}
             {i < words.length - 1 && '\u00A0'}

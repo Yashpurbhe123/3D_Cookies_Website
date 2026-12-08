@@ -15,15 +15,15 @@ export default function Template({ children }: { children: React.ReactNode }) {
           initial={{ scaleX: 0, opacity: 1 }}
           animate={{ scaleX: 1, opacity: 0 }}
           transition={{
-            scaleX: { duration: 0.45, ease },
-            opacity: { duration: 0.3, delay: 0.25, ease: 'easeOut' },
+            scaleX: { duration: 0.2, ease },
+            opacity: { duration: 0.14, delay: 0.1, ease: 'easeOut' },
           }}
         />
       )}
       <motion.div
-        initial={reduced ? false : { opacity: 0, y: 10 }}
+        initial={reduced ? false : { opacity: 0.96, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.42, ease }}
+        transition={{ duration: 0.16, ease }}
       >
         {children}
       </motion.div>

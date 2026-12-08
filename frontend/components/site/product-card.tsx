@@ -13,10 +13,10 @@ export function ProductCard({ product, index = 0 }: { product: Product; index?: 
 
   return (
     <motion.article
-      initial={reduced ? false : { opacity: 0, y: 28 }}
+      initial={reduced ? false : { opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.7, delay: (index % 5) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: '-20px' }}
+      transition={{ duration: 0.38, delay: (index % 5) * 0.035, ease: [0.22, 1, 0.36, 1] }}
       className="group relative flex flex-col gap-3.5 transition-transform duration-500 ease-out hover:-translate-y-1.5"
     >
       <Link

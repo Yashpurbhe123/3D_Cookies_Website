@@ -20,7 +20,7 @@ export function SmoothScroll() {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const lenis = new Lenis({ lerp: 0.095, smoothWheel: true, wheelMultiplier: 0.95 })
+    const lenis = new Lenis({ lerp: 0.14, smoothWheel: true, wheelMultiplier: 1.05 })
     lenisInstance = lenis
     lenis.on('scroll', ScrollTrigger.update)
     const tick = (time: number) => lenis.raf(time * 1000)

@@ -1,4 +1,15 @@
-export type ContactState = { status: 'idle' | 'success' | 'error'; message?: string; errors?: Record<string, string> }
+export type ContactSummary = {
+  inquiryType: string
+  boxSize: string
+  flavours: string[]
+}
+
+export type ContactState = {
+  status: 'idle' | 'success' | 'error'
+  message?: string
+  errors?: Record<string, string>
+  summary?: ContactSummary
+}
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -6,6 +17,12 @@ export async function sendMessage(_prev: ContactState, formData: FormData): Prom
   const name = String(formData.get('name') ?? '').trim()
   const email = String(formData.get('email') ?? '').trim()
   const message = String(formData.get('message') ?? '').trim()
+  const inquiryType = String(formData.get('inquiryType') ?? 'Custom Box').trim()
+  const boxSize = String(formData.get('boxSize') ?? 'Box of 8').trim()
+  const flavours = String(formData.get('flavours') ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean)
 
   const errors: Record<string, string> = {}
   if (name.length < 2 || name.length > 80) errors.name = 'Please enter your name (2-80 characters).'
@@ -14,5 +31,9 @@ export async function sendMessage(_prev: ContactState, formData: FormData): Prom
   if (Object.keys(errors).length) return { status: 'error', errors, message: 'Please check the highlighted fields.' }
 
   // Connect an email provider (e.g. Resend) here to deliver messages to your inbox.
-  return { status: 'success', message: `Thank you, ${name}. We'll be in touch soon.` }
+  return {
+    status: 'success',
+    message: `Thank you, ${name}. We've noted your 100% eggless request and will reply shortly.`,
+    summary: { inquiryType, boxSize, flavours },
+  }
 }

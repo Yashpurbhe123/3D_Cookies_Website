@@ -50,17 +50,17 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <motion.div
-        initial={{ y: -20, opacity: 0 }}
+        initial={{ y: -14, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.15, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ delay: 0.05, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
         className={cn(
-          'mx-auto transition-[max-width,padding] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+          'mx-auto transition-[max-width,padding] duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]',
           scrolled ? 'max-w-6xl px-3 pt-3 sm:px-5' : 'max-w-7xl px-4 pt-3.5 sm:px-6 md:px-8 md:pt-4',
         )}
       >
         <div
           className={cn(
-            'relative flex items-center justify-between gap-4 overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]',
+            'relative flex items-center justify-between gap-4 overflow-hidden transition-all duration-350 ease-[cubic-bezier(0.16,1,0.3,1)]',
             scrolled
               ? 'luxury-panel rounded-2xl border border-caramel/40 bg-cocoa/92 px-4 py-2.5 backdrop-blur-2xl sm:px-5'
               : 'rounded-2xl border border-cream/15 bg-gradient-to-b from-cocoa/90 to-cocoa/60 px-4 py-2.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-6 sm:py-3',
@@ -80,13 +80,13 @@ export function Header() {
                       href={link.href}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'group relative flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold tracking-[0.03em] transition-colors duration-300',
+                        'group relative flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-bold tracking-[0.03em] transition-colors duration-200',
                         active ? 'bg-caramel/15 text-cream' : 'text-cream/80 hover:bg-cream/5 hover:text-cream',
                       )}
                     >
                       <span
                         className={cn(
-                          'font-serif text-[11px] font-bold italic transition-all duration-300',
+                          'font-serif text-[11px] font-bold italic transition-all duration-200',
                           active ? 'text-caramel opacity-100' : 'text-caramel/75 opacity-0 group-hover:opacity-100',
                         )}
                       >
@@ -94,12 +94,12 @@ export function Header() {
                       </span>
 
                       <span className="relative block h-5 overflow-hidden">
-                        <span className="block leading-5 font-bold transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                        <span className="block leading-5 font-bold transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
                           {link.label}
                         </span>
                         <span
                           aria-hidden="true"
-                          className="block leading-5 font-serif font-bold text-caramel italic transition-transform duration-350 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
+                          className="block leading-5 font-serif font-bold text-caramel italic transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full"
                         >
                           {link.label}
                         </span>
@@ -109,7 +109,7 @@ export function Header() {
                         <motion.span
                           layoutId="nav-active-line"
                           className="absolute right-2.5 bottom-0 left-2.5 flex flex-col items-center"
-                          transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+                          transition={{ type: 'spring', stiffness: 520, damping: 36, mass: 0.7 }}
                         >
                           <span className="h-[2.5px] w-full rounded-full bg-gradient-to-r from-caramel/70 via-cream to-caramel/70 shadow-[0_0_12px_var(--caramel)]" />
                         </motion.span>
@@ -197,7 +197,7 @@ export function Header() {
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="fixed inset-0 -z-10 flex flex-col justify-between overflow-y-auto bg-cocoa/98 px-6 pt-28 pb-10 backdrop-blur-2xl lg:hidden"
           >
             <div
@@ -211,9 +211,9 @@ export function Header() {
                   return (
                     <motion.li
                       key={link.href}
-                      initial={{ y: 20, opacity: 0 }}
+                      initial={{ y: 12, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
-                      transition={{ delay: 0.06 + i * 0.04, duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ delay: 0.02 + i * 0.025, duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                     >
                       <Link
                         href={link.href}
