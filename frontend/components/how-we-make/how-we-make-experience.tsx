@@ -304,7 +304,7 @@ export function HowWeMakeExperience() {
             </AnimatePresence>
 
             {stageIdx === 0 && (
-              <div className="hidden shrink-0 flex-col items-end gap-1.5 text-right md:flex">
+              <div className="hidden shrink-0 flex-col items-end gap-1.5 pr-16 text-right md:flex lg:pr-20">
                 <span className="text-[10px] tracking-[0.26em] text-caramel/85 uppercase">Scroll to bake</span>
                 <span aria-hidden="true" className="h-8 w-px animate-pulse bg-gradient-to-b from-caramel to-transparent" />
               </div>

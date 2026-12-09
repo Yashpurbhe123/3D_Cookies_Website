@@ -8,6 +8,7 @@ import { Header } from '@/components/site/header'
 import { Footer } from '@/components/site/footer'
 import { HideOnRoute } from '@/components/site/footer-visibility'
 import { ScrollTop } from '@/components/site/scroll-top'
+import { BackgroundMusic } from '@/components/site/background-music'
 import { site } from '@/lib/site'
 import './globals.css'
 
@@ -67,6 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Footer />
         </HideOnRoute>
         <ScrollTop />
+        <BackgroundMusic />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
