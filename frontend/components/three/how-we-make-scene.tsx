@@ -55,21 +55,23 @@ const PLATTER_SPOTS: { pos: [number, number, number]; rot: [number, number, numb
 ]
 
 const INGREDIENT_ANCHORS: [number, number, number][] = [
-  [-1.65, 0.55, 0.15],
-  [-1.02, 0.85, -0.35],
-  [-0.45, 0.22, 0.58],
-  [0.14, 0.92, -0.4],
-  [0.78, 0.48, 0.48],
-  [1.45, 0.72, -0.18],
-  [1.72, 0.12, 0.24],
-  [-0.95, -0.05, -0.5],
-  [0.92, -0.05, -0.48],
+  [-1.56, 0.08, 0.1],
+  [-1.4, 0.44, -0.74],
+  [1.26, 0.04, 0.16],
+  [-0.4, 0.52, -0.84],
+  [0.02, 0.16, 0.06],
+  [0.54, 0.5, -0.8],
+  [1.46, 0.38, -0.58],
+  [-0.68, -0.1, 0.72],
+  [0.68, -0.1, 0.72],
 ]
+
+const INGREDIENT_YAWS = [0.35, 0.24, -0.3, 0.15, -0.18, -0.25, -0.55, -0.35, -0.42]
 
 type CameraKeyframe = { at: number; pos: [number, number, number]; look: [number, number, number]; fov: number }
 
 const CAMERA_KEYS: CameraKeyframe[] = [
-  { at: 0.0, pos: [0, 0.88, 5.65], look: [0, 0.15, 0], fov: 35 },
+  { at: 0.0, pos: [0.05, 2.08, 6.2], look: [0.05, 0.04, 0], fov: 34 },
   { at: 0.1, pos: [0.6, 2.28, 5.05], look: [0, -0.35, 0], fov: 35 },
   { at: 0.2, pos: [2.7, 1.45, 5.95], look: [0, 0.06, -0.15], fov: 35 },
   { at: 0.3, pos: [0.1, 1.04, 5.65], look: [0, 0.08, 0], fov: 34 },
@@ -306,15 +308,15 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
       scratchLook.y -= 0.2
     }
 
-    // Stage 01 & Stage 10 ambient hero orbital camera sweep
+    // Stage 01 steady studio drift & Stage 10 hero orbital camera sweep
     const stage1Drift = 1 - segment(p, 0.08, 0.14)
     const stage10Orbit = segment(p, 0.9, 1.0)
     cam.position.set(
       scratchPos.x * (aspect < 0.95 ? 0.78 : 1) +
-        Math.sin(t * 0.35) * 0.4 * stage1Drift +
+        Math.sin(t * 0.28) * 0.09 * stage1Drift +
         Math.sin(t * 0.45) * 0.55 * stage10Orbit +
-        px.current * 0.22,
-      scratchPos.y + Math.cos(t * 0.4) * 0.07 * stage10Orbit + py.current * 0.14,
+        px.current * 0.18,
+      scratchPos.y + Math.cos(t * 0.4) * 0.07 * stage10Orbit + py.current * 0.12,
       scratchPos.z * portraitFactor,
     )
     const targetFov = THREE.MathUtils.lerp(k0.fov, k1.fov, localT)
@@ -324,7 +326,7 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
     }
     cam.lookAt(scratchLook)
 
-    // --- STAGE 01: Raw Eggless Ingredients Orbit -> Converge ---
+    // --- STAGE 01: Steady Upright Gourmet Ingredients -> Gentle Converge into Bowl ---
     const s1FadeOut = segment(p, 0.095, 0.145)
     const pullIn = easeInOut(segment(p, 0.045, 0.115))
     if (ingredientsRoot.current) {
@@ -332,17 +334,20 @@ function Choreography({ progress, isMobile }: { progress: MutableRefObject<numbe
       for (let i = 0; i < 9; i++) {
         const g = ingredientItems.current[i]
         if (!g) continue
-        const stagger = easeOut(segment(p, i * 0.004, i * 0.004 + 0.03))
+        const stagger = easeOut(segment(p, i * 0.003, i * 0.003 + 0.025))
         const a = INGREDIENT_ANCHORS[i]
-        const theta = pullIn * Math.PI * 1.4
+        const theta = pullIn * Math.PI * 0.65
         const rx = THREE.MathUtils.lerp(a[0], 0, pullIn)
         const rz = THREE.MathUtils.lerp(a[2], 0, pullIn)
         const rotX = rx * Math.cos(theta) - rz * Math.sin(theta)
         const rotZ = rx * Math.sin(theta) + rz * Math.cos(theta)
-        const y = THREE.MathUtils.lerp(a[1] + Math.sin(t * 1.3 + i) * 0.08, -0.65, pullIn)
+        const breathY = Math.sin(t * 0.75 + i * 0.9) * 0.018 * (1 - pullIn)
+        const y = THREE.MathUtils.lerp(a[1] + breathY, -0.65, pullIn)
         g.position.set(rotX, y, rotZ)
-        g.rotation.set(t * 0.22 + i * 0.35, t * 0.35 + i * 0.65, Math.sin(t * 0.5 + i) * 0.12)
-        g.scale.setScalar((0.45 + stagger * 0.62) * (1 - s1FadeOut))
+        const idlePitch = 0.08 + Math.cos(t * 0.55 + i) * 0.02 * (1 - pullIn)
+        const idleYaw = INGREDIENT_YAWS[i] + Math.sin(t * 0.45 + i * 0.85) * 0.05 * (1 - pullIn)
+        g.rotation.set(idlePitch + pullIn * 0.65, idleYaw + pullIn * 0.8, Math.sin(t * 0.4 + i) * 0.015 * (1 - pullIn))
+        g.scale.setScalar((0.94 + stagger * 0.08) * (1 - s1FadeOut))
       }
     }
 
@@ -807,7 +812,7 @@ export default function HowWeMakeScene({
   return (
     <SceneCanvas
       className={className}
-      camera={{ position: [0, 1.3, 7.2], fov: 36 }}
+      camera={{ position: [0.05, 2.08, 6.2], fov: 34 }}
       priority
       globalPointer
       fallbackImage="/images/baker-hands.png"

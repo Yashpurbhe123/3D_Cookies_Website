@@ -5,7 +5,7 @@ import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
 import { createChipGeometry, createChocolateChunkGeometry } from './geometry'
 import { fbm, seededRandom } from './noise'
-import { getChocolateMaps, getPowderMaps } from './textures'
+import { getChocolateMaps, getPowderMaps, getWalnutMaps } from './textures'
 
 /** Smooth, indexed sculpted cookie dough mound with organic scoop lobes and pan-rest bottom. */
 export function createDoughGeometry(radius = 0.42) {
@@ -562,114 +562,292 @@ export function CeramicPlatter() {
   )
 }
 
+/** Smooth beveled rounded-rectangle slab geometry (for boards, butter blocks, slate tiles, chocolate pips). */
+function createRoundedSlabGeometry(width: number, height: number, depth: number, radius: number, bevel = 0.012) {
+  const w = Math.max(0.02, width - bevel * 2)
+  const d = Math.max(0.02, depth - bevel * 2)
+  const r = Math.min(radius, w * 0.45, d * 0.45)
+  const hw = w * 0.5
+  const hd = d * 0.5
+
+  const shape = new THREE.Shape()
+  shape.moveTo(-hw + r, -hd)
+  shape.lineTo(hw - r, -hd)
+  shape.quadraticCurveTo(hw, -hd, hw, -hd + r)
+  shape.lineTo(hw, hd - r)
+  shape.quadraticCurveTo(hw, hd, hw - r, hd)
+  shape.lineTo(-hw + r, hd)
+  shape.quadraticCurveTo(-hw, hd, -hw, hd - r)
+  shape.lineTo(-hw, -hd + r)
+  shape.quadraticCurveTo(-hw, -hd, -hw + r, -hd)
+
+  const extrudeDepth = Math.max(0.008, height - bevel * 2)
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: extrudeDepth,
+    bevelEnabled: true,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments: 4,
+    curveSegments: 8,
+  })
+  geo.rotateX(-Math.PI / 2)
+  geo.center()
+
+  // Project clean planar UVs across XZ so PBR wood/chocolate grain textures never streak on top faces
+  const pos = geo.attributes.position
+  const uv = geo.attributes.uv
+  for (let i = 0; i < pos.count; i++) {
+    uv.setXY(i, pos.getX(i) / width + 0.5, pos.getZ(i) / depth + 0.5)
+  }
+  uv.needsUpdate = true
+  geo.computeVertexNormals()
+  return geo
+}
+
+/** Authentic round-shouldered apothecary bottle silhouette grounded cleanly at y = 0. */
+function createDropperBottleGeometry() {
+  const pts: THREE.Vector2[] = [
+    new THREE.Vector2(0, 0),
+    new THREE.Vector2(0.16, 0),
+    new THREE.Vector2(0.178, 0.025),
+    new THREE.Vector2(0.18, 0.29),
+    new THREE.Vector2(0.168, 0.34),
+    new THREE.Vector2(0.1, 0.39),
+    new THREE.Vector2(0.068, 0.42),
+    new THREE.Vector2(0.072, 0.46),
+    new THREE.Vector2(0.056, 0.465),
+    new THREE.Vector2(0.056, 0.4),
+    new THREE.Vector2(0, 0.39),
+  ]
+  const geo = new THREE.LatheGeometry(pts, 36)
+  geo.computeVertexNormals()
+  return geo
+}
+
+/** Classic pinched rubber pipette dropper bulb sitting atop the vanilla bottle collar. */
+function createDropperBulbGeometry() {
+  const pts: THREE.Vector2[] = [
+    new THREE.Vector2(0.072, 0),
+    new THREE.Vector2(0.072, 0.03),
+    new THREE.Vector2(0.048, 0.045),
+    new THREE.Vector2(0.052, 0.085),
+    new THREE.Vector2(0.042, 0.145),
+    new THREE.Vector2(0.022, 0.178),
+    new THREE.Vector2(0, 0.186),
+  ]
+  const geo = new THREE.LatheGeometry(pts, 28)
+  geo.computeVertexNormals()
+  return geo
+}
+
 /** Gourmet sculpted 100%-eggless artisan baking ingredients with tactile PBR textures. */
 export function IngredientSet({ itemRefs }: { itemRefs: React.MutableRefObject<(THREE.Group | null)[]> }) {
   const heapGeo = useMemo(() => createSculptedHeapGeometry(0.32, 0.24), [])
-  const dishGeo = useMemo(() => createRamekinGeometry(0.38, 0.14), [])
+  const dishGeo = useMemo(() => createRamekinGeometry(0.39, 0.16), [])
+  const glassDishGeo = useMemo(() => createRamekinGeometry(0.37, 0.175), [])
   const chipGeo = useMemo(() => createChipGeometry(), [])
-  const chunkGeo = useMemo(() => createChocolateChunkGeometry(1.4), [])
-  const flaskGeo = useMemo(() => createFlaskGeometry(0.88), [])
-  const vanillaPodGeo = useMemo(() => {
+  const chunkGeo = useMemo(() => createChocolateChunkGeometry(1.15), [])
+  const carafeGeo = useMemo(() => createFlaskGeometry(0.92), [])
+  const bottleGeo = useMemo(() => createDropperBottleGeometry(), [])
+  const bulbGeo = useMemo(() => createDropperBulbGeometry(), [])
+  const cupGeo = useMemo(() => new THREE.SphereGeometry(0.08, 18, 12, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5), [])
+
+  // Beveled culinary boards, butter blocks/pats, and tempered chocolate bar tiles
+  const woodBoardGeo = useMemo(() => createRoundedSlabGeometry(0.84, 0.048, 0.58, 0.065, 0.012), [])
+  const butterBlockGeo = useMemo(() => createRoundedSlabGeometry(0.4, 0.155, 0.24, 0.022, 0.015), [])
+  const butterPatGeo = useMemo(() => createRoundedSlabGeometry(0.095, 0.042, 0.21, 0.014, 0.008), [])
+  const butterKnifeBladeGeo = useMemo(() => createRoundedSlabGeometry(0.24, 0.009, 0.052, 0.022, 0.003), [])
+  const slateTileGeo = useMemo(() => createRoundedSlabGeometry(0.84, 0.034, 0.6, 0.045, 0.009), [])
+  const chocBaseGeo = useMemo(() => createRoundedSlabGeometry(0.52, 0.044, 0.35, 0.016, 0.009), [])
+  const chocPipGeo = useMemo(() => createRoundedSlabGeometry(0.145, 0.036, 0.145, 0.012, 0.013), [])
+  const chocBrokenShardGeo = useMemo(() => createRoundedSlabGeometry(0.28, 0.04, 0.2, 0.014, 0.01), [])
+
+  const carafeHandleGeo = useMemo(() => {
     const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-0.28, -0.08, 0.04),
-      new THREE.Vector3(-0.08, 0.02, 0.01),
-      new THREE.Vector3(0.14, 0.0, -0.02),
-      new THREE.Vector3(0.3, -0.06, -0.04),
+      new THREE.Vector3(0.12, 0.52, 0),
+      new THREE.Vector3(0.32, 0.5, 0),
+      new THREE.Vector3(0.34, 0.24, 0),
+      new THREE.Vector3(0.22, 0.15, 0),
     ])
-    return new THREE.TubeGeometry(curve, 24, 0.022, 10, false)
+    return new THREE.TubeGeometry(curve, 20, 0.024, 12, false)
   }, [])
 
-  // Single shared granular texture set tinted per ingredient color (instant initial mount)
+  const vanillaPodGeo = useMemo(() => {
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-0.22, 0.012, 0.025),
+      new THREE.Vector3(-0.07, 0.016, -0.005),
+      new THREE.Vector3(0.08, 0.015, 0.005),
+      new THREE.Vector3(0.22, 0.01, -0.025),
+    ])
+    return new THREE.TubeGeometry(curve, 24, 0.016, 10, false)
+  }, [])
+
+  // Single cached texture set shared cleanly across props (zero extra lag on load)
   const powderMaps = useMemo(() => getPowderMaps(), [])
   const chocMaps = useMemo(() => getChocolateMaps(), [])
+  const woodMaps = useMemo(() => getWalnutMaps(), [])
 
   const mats = useMemo(
     () => ({
       flour: new THREE.MeshStandardMaterial({
-        color: '#f8f0e2',
+        color: '#faf3e7',
         map: powderMaps.map,
         normalMap: powderMaps.normalMap,
-        normalScale: new THREE.Vector2(0.7, 0.7),
-        roughness: 0.96,
+        normalScale: new THREE.Vector2(0.65, 0.65),
+        roughness: 0.97,
       }),
       butter: new THREE.MeshPhysicalMaterial({
-        color: '#f4ce6a',
-        roughness: 0.26,
-        clearcoat: 0.35,
-        clearcoatRoughness: 0.18,
+        color: '#f2ca63',
+        roughness: 0.24,
+        clearcoat: 0.42,
+        clearcoatRoughness: 0.16,
+        envMapIntensity: 1.15,
       }),
-      slate: new THREE.MeshStandardMaterial({ color: '#261a16', roughness: 0.85, metalness: 0.1 }),
-      brownSugar: new THREE.MeshStandardMaterial({
-        color: '#a55c24',
+      parchmentWrap: new THREE.MeshStandardMaterial({
+        color: '#f5ead6',
+        roughness: 0.88,
+        metalness: 0.02,
+      }),
+      walnutWood: new THREE.MeshStandardMaterial({
+        color: '#6b4227',
+        map: woodMaps.map,
+        normalMap: woodMaps.normalMap,
+        normalScale: new THREE.Vector2(0.55, 0.55),
+        roughnessMap: woodMaps.roughnessMap,
+        roughness: 0.72,
+      }),
+      slate: new THREE.MeshStandardMaterial({
+        color: '#201815',
         map: powderMaps.map,
         normalMap: powderMaps.normalMap,
-        normalScale: new THREE.Vector2(1.15, 1.15),
+        normalScale: new THREE.Vector2(0.28, 0.28),
+        roughness: 0.78,
+        metalness: 0.12,
+      }),
+      brownSugar: new THREE.MeshStandardMaterial({
+        color: '#9c511c',
+        map: powderMaps.map,
+        normalMap: powderMaps.normalMap,
+        normalScale: new THREE.Vector2(1.2, 1.2),
         roughnessMap: powderMaps.roughnessMap,
-        roughness: 0.75,
+        roughness: 0.64,
+      }),
+      darkStoneware: new THREE.MeshPhysicalMaterial({
+        color: '#2b1812',
+        roughness: 0.34,
+        clearcoat: 0.48,
+        clearcoatRoughness: 0.22,
       }),
       whiteSugar: new THREE.MeshPhysicalMaterial({
-        color: '#fffcf6',
+        color: '#ffffff',
         map: powderMaps.map,
         normalMap: powderMaps.normalMap,
-        normalScale: new THREE.Vector2(0.9, 0.9),
-        roughness: 0.42,
-        clearcoat: 0.4,
+        normalScale: new THREE.Vector2(0.85, 0.85),
+        roughness: 0.28,
+        clearcoat: 0.82,
+        clearcoatRoughness: 0.14,
+      }),
+      crystalGlass: new THREE.MeshPhysicalMaterial({
+        color: '#eef4f8',
+        transparent: true,
+        opacity: 0.42,
+        roughness: 0.06,
+        metalness: 0.05,
+        clearcoat: 1,
+        reflectivity: 0.9,
       }),
       choc: new THREE.MeshPhysicalMaterial({
-        color: '#200b04',
+        color: '#1e0b04',
         normalMap: chocMaps.normalMap,
-        normalScale: new THREE.Vector2(0.22, 0.22),
+        normalScale: new THREE.Vector2(0.18, 0.18),
         roughnessMap: chocMaps.roughnessMap,
-        roughness: 0.11,
-        clearcoat: 1,
-        clearcoatRoughness: 0.06,
-        envMapIntensity: 1.55,
+        roughness: 0.14,
+        clearcoat: 0.95,
+        clearcoatRoughness: 0.07,
+        envMapIntensity: 1.5,
       }),
       cocoa: new THREE.MeshStandardMaterial({
-        color: '#3b180f',
+        color: '#34130a',
         map: powderMaps.map,
         normalMap: powderMaps.normalMap,
         normalScale: new THREE.Vector2(0.95, 0.95),
-        roughness: 0.98,
+        roughness: 0.99,
       }),
       cream: new THREE.MeshPhysicalMaterial({
-        color: '#f7ecda',
-        roughness: 0.14,
-        clearcoat: 0.9,
-        clearcoatRoughness: 0.1,
+        color: '#f8efdc',
+        roughness: 0.12,
+        clearcoat: 0.92,
+        clearcoatRoughness: 0.08,
       }),
-      milkGlass: new THREE.MeshPhysicalMaterial({
-        color: '#fff6e8',
-        transparent: true,
-        opacity: 0.55,
-        roughness: 0.08,
-        clearcoat: 1,
+      porcelain: new THREE.MeshPhysicalMaterial({
+        color: '#f4ead8',
+        roughness: 0.22,
+        clearcoat: 0.72,
+        clearcoatRoughness: 0.14,
       }),
-      brass: new THREE.MeshStandardMaterial({ color: '#d49653', metalness: 0.86, roughness: 0.22 }),
-      copper: new THREE.MeshStandardMaterial({ color: '#b8713d', metalness: 0.84, roughness: 0.24 }),
+      brass: new THREE.MeshStandardMaterial({ color: '#d49653', metalness: 0.88, roughness: 0.2, envMapIntensity: 1.4 }),
+      steel: new THREE.MeshStandardMaterial({ color: '#e4dfd6', metalness: 0.9, roughness: 0.16, envMapIntensity: 1.45 }),
+      copper: new THREE.MeshStandardMaterial({ color: '#bf7640', metalness: 0.84, roughness: 0.24, envMapIntensity: 1.35 }),
       amberGlass: new THREE.MeshPhysicalMaterial({
-        color: '#6b2e0c',
-        roughness: 0.08,
+        color: '#6e2e0b',
+        roughness: 0.07,
         clearcoat: 1,
-        envMapIntensity: 1.5,
+        clearcoatRoughness: 0.05,
+        envMapIntensity: 1.55,
       }),
-      vanillaPod: new THREE.MeshPhysicalMaterial({ color: '#1b0b05', roughness: 0.35, clearcoat: 0.35 }),
-      ceramic: new THREE.MeshPhysicalMaterial({ color: '#efe3d0', roughness: 0.28, clearcoat: 0.55 }),
+      rubberBlack: new THREE.MeshStandardMaterial({ color: '#1b1412', roughness: 0.62, metalness: 0.05 }),
+      labelCream: new THREE.MeshStandardMaterial({ color: '#f3e5cf', roughness: 0.82 }),
+      vanillaPod: new THREE.MeshPhysicalMaterial({ color: '#190a04', roughness: 0.34, clearcoat: 0.36 }),
+      ceramic: new THREE.MeshPhysicalMaterial({ color: '#eee1cd', roughness: 0.3, clearcoat: 0.52 }),
     }),
-    [powderMaps, chocMaps],
+    [powderMaps, chocMaps, woodMaps],
   )
 
   useEffect(() => {
     return () => {
       heapGeo.dispose()
       dishGeo.dispose()
+      glassDishGeo.dispose()
       chipGeo.dispose()
       chunkGeo.dispose()
-      flaskGeo.dispose()
+      carafeGeo.dispose()
+      bottleGeo.dispose()
+      bulbGeo.dispose()
+      cupGeo.dispose()
+      woodBoardGeo.dispose()
+      butterBlockGeo.dispose()
+      butterPatGeo.dispose()
+      butterKnifeBladeGeo.dispose()
+      slateTileGeo.dispose()
+      chocBaseGeo.dispose()
+      chocPipGeo.dispose()
+      chocBrokenShardGeo.dispose()
+      carafeHandleGeo.dispose()
       vanillaPodGeo.dispose()
       Object.values(mats).forEach((m) => m.dispose())
     }
-  }, [heapGeo, dishGeo, chipGeo, chunkGeo, flaskGeo, vanillaPodGeo, mats])
+  }, [
+    heapGeo,
+    dishGeo,
+    glassDishGeo,
+    chipGeo,
+    chunkGeo,
+    carafeGeo,
+    bottleGeo,
+    bulbGeo,
+    cupGeo,
+    woodBoardGeo,
+    butterBlockGeo,
+    butterPatGeo,
+    butterKnifeBladeGeo,
+    slateTileGeo,
+    chocBaseGeo,
+    chocPipGeo,
+    chocBrokenShardGeo,
+    carafeHandleGeo,
+    vanillaPodGeo,
+    mats,
+  ])
 
   const setRef = (i: number) => (el: THREE.Group | null) => {
     itemRefs.current[i] = el
@@ -677,97 +855,182 @@ export function IngredientSet({ itemRefs }: { itemRefs: React.MutableRefObject<(
 
   return (
     <group>
-      {/* 0: Flour in Ceramic Tasting Bowl */}
+      {/* 0: Unbleached Pastry Flour in Warm Ceramic Bowl with Wooden Flour Scoop */}
       <group ref={setRef(0)}>
-        <mesh geometry={dishGeo} material={mats.ceramic} castShadow />
-        <mesh position={[0, 0.03, 0]} geometry={heapGeo} material={mats.flour} castShadow />
+        <mesh position={[0, -0.02, 0]} material={mats.walnutWood} castShadow>
+          <cylinderGeometry args={[0.25, 0.27, 0.028, 32]} />
+        </mesh>
+        <mesh geometry={dishGeo} material={mats.ceramic} castShadow receiveShadow />
+        <mesh position={[0, 0.045, 0]} scale={[1.02, 1.08, 1.02]} geometry={heapGeo} material={mats.flour} castShadow />
+        <group position={[0.14, 0.19, 0.08]} rotation={[0.22, -0.55, -0.35]}>
+          <mesh geometry={cupGeo} material={mats.walnutWood} castShadow />
+          <mesh position={[0.14, 0.02, 0]} rotation={[0, 0, Math.PI / 2 - 0.12]} material={mats.walnutWood} castShadow>
+            <cylinderGeometry args={[0.016, 0.02, 0.24, 12]} />
+          </mesh>
+        </group>
       </group>
 
-      {/* 1: Cultured Butter Slab Stack + Gold Butter Curl on Slate */}
+      {/* 1: Cultured Butter Block, Parchment Cuff, Sliced Pats & Knife on Walnut Wood Board */}
       <group ref={setRef(1)}>
-        <mesh position={[0, -0.14, 0]} material={mats.slate} castShadow>
-          <cylinderGeometry args={[0.42, 0.42, 0.04, 32]} />
+        <mesh position={[0, -0.1, 0]} geometry={woodBoardGeo} material={mats.walnutWood} castShadow receiveShadow />
+        <mesh position={[-0.08, -0.005, -0.05]} rotation={[0, 0.08, 0]} geometry={butterBlockGeo} material={mats.butter} castShadow />
+        {/* Crisp folded parchment wrapper cuff around left end of butter stick */}
+        <mesh position={[-0.19, -0.005, -0.05]} rotation={[0, 0.08, 0]} material={mats.parchmentWrap} castShadow>
+          <boxGeometry args={[0.19, 0.162, 0.248]} />
         </mesh>
-        <mesh position={[-0.04, -0.03, 0]} rotation={[0, 0.12, 0]} material={mats.butter} castShadow>
-          <boxGeometry args={[0.46, 0.16, 0.28]} />
-        </mesh>
-        <mesh position={[0.14, 0.08, 0.02]} rotation={[0.08, -0.3, -0.16]} material={mats.butter} castShadow>
-          <boxGeometry args={[0.14, 0.15, 0.27]} />
-        </mesh>
-        <mesh position={[-0.12, 0.11, 0.04]} rotation={[0.25, 0.5, 0]} material={mats.butter}>
-          <torusGeometry args={[0.075, 0.032, 12, 24, Math.PI * 1.4]} />
-        </mesh>
+        {/* Two cleanly sliced golden butter pats resting flat beside the block */}
+        <mesh position={[0.2, -0.055, -0.03]} rotation={[0, -0.18, 0]} geometry={butterPatGeo} material={mats.butter} castShadow />
+        <mesh position={[0.27, -0.055, 0.09]} rotation={[0, 0.28, 0]} geometry={butterPatGeo} material={mats.butter} castShadow />
+        {/* Miniature butter spreader knife resting flat on front edge of walnut board */}
+        <group position={[-0.06, -0.068, 0.17]} rotation={[0, 0.14, 0]}>
+          <mesh position={[0.1, 0, 0]} geometry={butterKnifeBladeGeo} material={mats.steel} castShadow />
+          <mesh position={[-0.1, 0.004, 0]} rotation={[0, 0, Math.PI / 2]} material={mats.walnutWood} castShadow>
+            <cylinderGeometry args={[0.017, 0.02, 0.19, 12]} />
+          </mesh>
+        </group>
       </group>
 
-      {/* 2: Granular Brown Sugar in Espresso Copper Dish */}
+      {/* 2: Moist Muscovado Brown Sugar in Espresso Stoneware Dish with Raw Sugar Clumps */}
       <group ref={setRef(2)}>
-        <mesh scale={[0.92, 0.95, 0.92]} geometry={dishGeo} material={mats.copper} castShadow />
-        <mesh position={[0, 0.03, 0]} scale={[0.92, 1.05, 0.92]} geometry={heapGeo} material={mats.brownSugar} castShadow />
-      </group>
-
-      {/* 3: White Cane Sugar in Fluted Porcelain Dish */}
-      <group ref={setRef(3)}>
-        <mesh scale={[0.88, 0.9, 0.88]} geometry={dishGeo} material={mats.ceramic} castShadow />
-        <mesh position={[0, 0.03, 0]} scale={[0.86, 1.0, 0.86]} geometry={heapGeo} material={mats.whiteSugar} castShadow />
-      </group>
-
-      {/* 4: Scored Couverture Chocolate Squares + Glossy Chips */}
-      <group ref={setRef(4)}>
-        <mesh position={[0, -0.02, 0]} rotation={[0.1, 0.25, 0]} material={mats.choc} castShadow>
-          <boxGeometry args={[0.52, 0.09, 0.36]} />
-        </mesh>
+        <mesh scale={[0.95, 0.96, 0.95]} geometry={dishGeo} material={mats.darkStoneware} castShadow receiveShadow />
+        <mesh position={[0, 0.04, 0]} scale={[0.94, 1.08, 0.94]} geometry={heapGeo} material={mats.brownSugar} castShadow />
         {[
-          [-0.13, 0.045, -0.08],
-          [0.13, 0.045, -0.08],
-          [-0.13, 0.045, 0.09],
-          [0.13, 0.045, 0.09],
-        ].map(([x, y, z], i) => (
-          <mesh key={i} position={[x, y, z]} rotation={[0.1, 0.25, 0]} material={mats.choc}>
-            <boxGeometry args={[0.2, 0.045, 0.13]} />
+          [-0.08, 0.23, 0.06, 0.034],
+          [0.09, 0.21, -0.04, 0.03],
+          [0.01, 0.255, 0.01, 0.038],
+          [-0.04, 0.2, -0.1, 0.028],
+        ].map(([x, y, z, s], idx) => (
+          <mesh key={idx} position={[x, y, z]} rotation={[idx * 0.7, idx * 1.1, idx * 0.4]} material={mats.brownSugar}>
+            <dodecahedronGeometry args={[s, 0]} />
           </mesh>
         ))}
-        <mesh position={[0.24, 0.14, 0.16]} rotation={[0.2, 0.8, 0.2]} scale={2.4} geometry={chipGeo} material={mats.choc} castShadow />
-        <mesh position={[-0.22, 0.12, -0.14]} rotation={[-0.1, 1.8, 0.15]} scale={2.2} geometry={chunkGeo} material={mats.choc} castShadow />
       </group>
 
-      {/* 5: Dutch Cocoa Powder in Warm Copper Tasting Bowl */}
+      {/* 3: Sparkling White Cane Sugar in Clear-Glass Gold-Rimmed Bowl */}
+      <group ref={setRef(3)}>
+        <mesh position={[0, 0.03, 0]} scale={[0.9, 1.02, 0.9]} geometry={heapGeo} material={mats.whiteSugar} castShadow />
+        <mesh geometry={glassDishGeo} material={mats.crystalGlass} castShadow />
+        <mesh position={[0, 0.175, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.brass}>
+          <torusGeometry args={[0.375, 0.011, 10, 40]} />
+        </mesh>
+        {[
+          [0.04, 0.255, 0.02],
+          [-0.06, 0.23, 0.05],
+          [0.01, 0.24, -0.07],
+        ].map(([x, y, z], idx) => (
+          <mesh key={idx} position={[x, y, z]} rotation={[idx, idx * 0.8, 0.4]} material={mats.crystalGlass}>
+            <octahedronGeometry args={[0.024, 0]} />
+          </mesh>
+        ))}
+      </group>
+
+      {/* 4: Broken 6-Square Tempered Couverture Chocolate Bar, Chips & Chunks on Slate Tile */}
+      <group ref={setRef(4)}>
+        <mesh position={[0, -0.1, 0]} geometry={slateTileGeo} material={mats.slate} castShadow receiveShadow />
+        <group position={[-0.04, -0.055, -0.02]} rotation={[0, 0.14, 0]}>
+          <mesh geometry={chocBaseGeo} material={mats.choc} castShadow />
+          {[
+            [-0.16, 0.036, -0.082],
+            [0.0, 0.036, -0.082],
+            [0.16, 0.036, -0.082],
+            [-0.16, 0.036, 0.082],
+            [0.0, 0.036, 0.082],
+            [0.16, 0.036, 0.082],
+          ].map(([x, y, z], idx) => (
+            <mesh key={idx} position={[x, y, z]} geometry={chocPipGeo} material={mats.choc} castShadow />
+          ))}
+        </group>
+        {/* Broken diagonal shard resting atop right corner */}
+        <mesh
+          position={[0.17, 0.005, 0.13]}
+          rotation={[0.24, -0.45, -0.18]}
+          geometry={chocBrokenShardGeo}
+          material={mats.choc}
+          castShadow
+        />
+        {/* Tempered chocolate drops & rough block chunk beside bar */}
+        {[
+          [-0.27, -0.065, 0.19, 1.35, 0.4],
+          [-0.15, -0.065, 0.23, 1.2, 1.6],
+          [0.29, -0.065, -0.17, 1.25, 2.5],
+        ].map(([x, y, z, sc, ry], idx) => (
+          <mesh key={idx} position={[x, y, z]} rotation={[0.08, ry, 0]} scale={sc} geometry={chipGeo} material={mats.choc} castShadow />
+        ))}
+        <mesh position={[-0.29, -0.045, -0.15]} rotation={[0.12, 0.9, -0.08]} scale={1.1} geometry={chunkGeo} material={mats.choc} castShadow />
+      </group>
+
+      {/* 5: Deep Dutch Cocoa Powder in Hand-Spun Copper Tasting Bowl + Duster Sieve */}
       <group ref={setRef(5)}>
-        <mesh geometry={dishGeo} material={mats.copper} castShadow />
-        <mesh position={[0, 0.03, 0]} geometry={heapGeo} material={mats.cocoa} castShadow />
+        <mesh geometry={dishGeo} material={mats.copper} castShadow receiveShadow />
+        <mesh position={[0, 0.042, 0]} scale={[1.0, 1.06, 1.0]} geometry={heapGeo} material={mats.cocoa} castShadow />
+        <group position={[0.1, 0.19, 0.04]} rotation={[0.08, -0.45, -0.12]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]} material={mats.steel}>
+            <torusGeometry args={[0.105, 0.009, 10, 28]} />
+          </mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]} material={mats.steel}>
+            <cylinderGeometry args={[0.098, 0.098, 0.004, 24]} />
+          </mesh>
+          <mesh position={[0.22, 0.015, 0]} rotation={[0, 0, Math.PI / 2 - 0.14]} material={mats.steel} castShadow>
+            <cylinderGeometry args={[0.008, 0.011, 0.25, 10]} />
+          </mesh>
+        </group>
       </group>
 
-      {/* 6: Silky 100% Eggless Condensed Cream Carafe */}
+      {/* 6: Silky 100% Eggless Condensed Cream Porcelain Carafe with Visible Liquid Pool */}
       <group ref={setRef(6)}>
-        <mesh position={[0, -0.28, 0]} geometry={flaskGeo} material={mats.cream} castShadow />
-        <mesh position={[0, -0.28, 0]} scale={[1.05, 1.02, 1.05]} geometry={flaskGeo} material={mats.milkGlass} />
-        <mesh position={[0.22, -0.05, 0]} rotation={[0, 0, -Math.PI * 0.45]} material={mats.milkGlass}>
-          <torusGeometry args={[0.13, 0.025, 12, 24, Math.PI * 1.15]} />
-        </mesh>
-        <mesh position={[0, 0.24, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.brass}>
-          <torusGeometry args={[0.125, 0.022, 12, 24]} />
-        </mesh>
+        <group position={[0, -0.24, 0]}>
+          <mesh geometry={carafeGeo} material={mats.porcelain} castShadow receiveShadow />
+          {/* Silky cream pool resting visibly near neck mouth */}
+          <mesh position={[0, 0.565, 0]} material={mats.cream}>
+            <cylinderGeometry args={[0.102, 0.098, 0.025, 24]} />
+          </mesh>
+          {/* Fused curved porcelain handle & brass neck collar */}
+          <mesh geometry={carafeHandleGeo} material={mats.porcelain} castShadow />
+          <mesh position={[0, 0.555, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.brass}>
+            <torusGeometry args={[0.125, 0.014, 10, 28]} />
+          </mesh>
+        </group>
       </group>
 
-      {/* 7: Madagascar Vanilla Apothecary Dropper Bottle & Vanilla Bean Pods */}
+      {/* 7: Madagascar Vanilla Apothecary Bottle on Walnut Coaster & Grounded Vanilla Pods */}
       <group ref={setRef(7)}>
-        <mesh position={[0, -0.28, 0]} scale={[0.82, 1.05, 0.82]} geometry={flaskGeo} material={mats.amberGlass} castShadow />
-        <mesh position={[0, -0.02, 0]} material={mats.ceramic}>
-          <cylinderGeometry args={[0.21, 0.22, 0.22, 24]} />
+        <mesh position={[0, -0.22, 0]} material={mats.walnutWood} castShadow receiveShadow>
+          <cylinderGeometry args={[0.38, 0.39, 0.032, 36]} />
         </mesh>
-        <mesh position={[0, 0.46, 0]} material={mats.brass}>
-          <cylinderGeometry args={[0.06, 0.085, 0.14, 18]} />
-        </mesh>
-        <mesh position={[0.05, -0.32, 0.22]} rotation={[0.12, 0.35, -0.2]} geometry={vanillaPodGeo} material={mats.vanillaPod} castShadow />
-        <mesh position={[-0.08, -0.3, 0.26]} rotation={[0.2, -0.4, 0.15]} geometry={vanillaPodGeo} material={mats.vanillaPod} castShadow />
+        <group position={[-0.08, -0.205, -0.04]}>
+          <mesh geometry={bottleGeo} material={mats.amberGlass} castShadow />
+          {/* Warm cotton apothecary label around barrel */}
+          <mesh position={[0, 0.16, 0]} material={mats.labelCream}>
+            <cylinderGeometry args={[0.183, 0.183, 0.17, 28, 1, true]} />
+          </mesh>
+          {/* Brass trim band & ribbed collar */}
+          <mesh position={[0, 0.08, 0]} rotation={[Math.PI / 2, 0, 0]} material={mats.brass}>
+            <torusGeometry args={[0.183, 0.006, 8, 28]} />
+          </mesh>
+          <mesh position={[0, 0.425, 0]} material={mats.brass}>
+            <cylinderGeometry args={[0.078, 0.084, 0.055, 24]} />
+          </mesh>
+          {/* Pinched black silicone dropper pipette bulb */}
+          <mesh position={[0, 0.452, 0]} geometry={bulbGeo} material={mats.rubberBlack} castShadow />
+        </group>
+        {/* Two curved Madagascar vanilla bean pods resting flat on the front walnut coaster */}
+        <mesh position={[0.09, -0.202, 0.15]} rotation={[0, 0.52, 0]} geometry={vanillaPodGeo} material={mats.vanillaPod} castShadow />
+        <mesh position={[0.16, -0.202, 0.07]} rotation={[0, 0.68, 0]} geometry={vanillaPodGeo} material={mats.vanillaPod} castShadow />
       </group>
 
-      {/* 8: Baking Powder Ceramic Pinch Cup & Brass Measuring Spoon */}
+      {/* 8: Baking Powder Ceramic Pinch Cellar & Brass Measuring Spoon */}
       <group ref={setRef(8)}>
-        <mesh scale={[0.78, 0.85, 0.78]} geometry={dishGeo} material={mats.ceramic} castShadow />
-        <mesh position={[0, 0.025, 0]} scale={[0.75, 0.82, 0.75]} geometry={heapGeo} material={mats.flour} />
-        <mesh position={[0.38, 0.08, 0]} rotation={[0, 0, Math.PI / 2 - 0.18]} material={mats.brass}>
-          <cylinderGeometry args={[0.018, 0.024, 0.46, 12]} />
+        <mesh position={[0, -0.02, 0]} material={mats.walnutWood} castShadow>
+          <cylinderGeometry args={[0.21, 0.22, 0.026, 28]} />
         </mesh>
+        <mesh scale={[0.84, 1.04, 0.84]} geometry={dishGeo} material={mats.ceramic} castShadow receiveShadow />
+        <mesh position={[0, 0.04, 0]} scale={[0.82, 0.92, 0.82]} geometry={heapGeo} material={mats.flour} />
+        <group position={[0.09, 0.16, 0.03]} rotation={[0.18, -0.35, -0.28]}>
+          <mesh scale={0.78} geometry={cupGeo} material={mats.brass} castShadow />
+          <mesh position={[0.17, 0.028, 0]} rotation={[0, 0, Math.PI / 2 - 0.16]} material={mats.brass} castShadow>
+            <cylinderGeometry args={[0.011, 0.015, 0.3, 12]} />
+          </mesh>
+        </group>
       </group>
     </group>
   )
