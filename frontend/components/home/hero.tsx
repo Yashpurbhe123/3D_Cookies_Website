@@ -91,7 +91,7 @@ export function Hero() {
             {...fade(0.24)}
             className="max-w-md text-sm leading-relaxed text-pretty text-cream/75 sm:text-base md:text-lg"
           >
-            SWEET BITE crafts 100% eggless, pure vegetarian cookies and signature brownies with cultured brown butter,
+            The Kukki Atlas crafts 100% eggless, pure vegetarian cookies and signature brownies with cultured brown butter,
             Belgian dark chocolate, and an obsession with texture.
           </motion.p>
 

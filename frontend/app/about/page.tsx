@@ -9,14 +9,14 @@ import { FinalCta } from '@/components/site/final-cta'
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'The story behind SWEET BITE: 100% eggless, pure vegetarian cookies and brownies made with patience, real ingredients and love.',
+  description: 'The story behind The Kukki Atlas: 100% eggless, pure vegetarian cookies and brownies made with patience, real ingredients and love.',
 }
 
 export default function AboutPage() {
   return (
     <>
       <PageHeader
-        eyebrow="100% Eggless • About Sweet Bite"
+        eyebrow="100% Eggless • About The Kukki Atlas"
         title="Baked with patience. Shared with joy."
         highlight={['joy.']}
         intro="We are a 100% eggless, pure vegetarian artisan bakery devoted to two things: cookies and brownies, made the slow way."
@@ -27,7 +27,7 @@ export default function AboutPage() {
         title="It started with one perfect eggless cookie."
         highlight={['perfect']}
         body={[
-          'SWEET BITE began in a home kitchen, chasing a 100% eggless cookie with crisp edges and a centre that stayed soft for hours. Batch after batch, the recipe got better, and friends kept asking for more.',
+          'The Kukki Atlas began in a home kitchen, chasing a 100% eggless cookie with crisp edges and a centre that stayed soft for hours. Batch after batch, the recipe got better, and friends kept asking for more.',
           'Eggless brownies followed soon after: dense, fudgy, unapologetically chocolate. Today our pure vegetarian kitchen still bakes in small batches, because that is the only way we know how to get every detail right.',
         ]}
         image="/images/oven-tray.png"

@@ -9,7 +9,7 @@ import { cookies } from '@/lib/products'
 
 export const metadata: Metadata = {
   title: '100% Eggless Cookies',
-  description: '100% eggless, pure vegetarian SWEET BITE cookies: crisp golden edges, soft centres and deep chocolate in every bite.',
+  description: '100% eggless, pure vegetarian The Kukki Atlas cookies: crisp golden edges, soft centres and deep chocolate in every bite.',
 }
 
 export default function CookiesPage() {

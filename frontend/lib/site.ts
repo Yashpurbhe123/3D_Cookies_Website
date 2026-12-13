@@ -1,17 +1,15 @@
 export const site = {
-  name: 'SWEET BITE',
+  name: 'The Kukki Atlas',
   tagline: '100% Eggless. Pure Veg. Pure Indulgence.',
   description:
-    'SWEET BITE crafts 100% eggless, pure vegetarian cookies and signature brownies — small, indulgent moments made with cultured butter, Belgian dark chocolate, and a lot of love.',
+    'The Kukki Atlas crafts 100% eggless, pure vegetarian cookies and signature brownies — small, indulgent moments made with cultured butter, Belgian dark chocolate, and a lot of love.',
   // Replace the placeholders below with your real brand details.
   contact: {
-    email: 'hello@sweetbite.example',
-    phone: '+00 000 000 0000',
-    address: 'Your Bakery Street 00, Your City',
+    email: 'hello@thekukkiatlas.example',
+    phone: '+91 8779863297',
   },
   socials: [
-    { label: 'Instagram', href: 'https://instagram.com/' },
-    { label: 'Facebook', href: 'https://facebook.com/' },
+    { label: 'Instagram', href: 'https://www.instagram.com/the_kukki_atlas?avpt=MXFmdW55Mnk4Y2k2YQ==' },
   ],
 }
 

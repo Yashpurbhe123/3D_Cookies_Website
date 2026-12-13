@@ -9,7 +9,7 @@ import { brownies } from '@/lib/products'
 
 export const metadata: Metadata = {
   title: '100% Eggless Brownies',
-  description: '100% eggless, pure vegetarian SWEET BITE brownies: dense, fudgy, glossy and made with deep dark chocolate.',
+  description: '100% eggless, pure vegetarian The Kukki Atlas brownies: dense, fudgy, glossy and made with deep dark chocolate.',
 }
 
 export default function BrowniesPage() {

@@ -91,7 +91,7 @@ export function Values() {
       <div className="mx-auto flex max-w-7xl flex-col gap-12 px-4 sm:gap-16 sm:px-6 md:px-8">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="flex flex-col gap-4 sm:gap-5">
-            <Eyebrow>Why Sweet Bite</Eyebrow>
+            <Eyebrow>Why The Kukki Atlas</Eyebrow>
             <SplitHeading
               text="100% Eggless. Big flavour."
               italicWords={['Eggless.']}

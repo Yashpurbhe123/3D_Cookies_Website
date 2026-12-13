@@ -5,7 +5,7 @@ import { Volume2, VolumeX } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const TRACK_SRC = '/audio/prelude-no-6.mp3'
-const MUTE_STORAGE_KEY = 'sb-bg-music-muted'
+const MUTE_STORAGE_KEY = 'tka-bg-music-muted'
 const TARGET_VOLUME = 0.24
 
 /** Persistent ambient background soundtrack ("Prelude No. 6" by Chris Zabriskie, CC BY 4.0) with graceful fade & bottom-right control. */

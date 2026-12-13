@@ -816,7 +816,7 @@ export default function HowWeMakeScene({
       priority
       globalPointer
       fallbackImage="/images/baker-hands.png"
-      fallbackAlt="How SWEET BITE handcrafts 100% eggless cookies from raw ingredients to oven-warm perfection"
+      fallbackAlt="How The Kukki Atlas handcrafts 100% eggless cookies from raw ingredients to oven-warm perfection"
       label="Interactive 3D animation of the 10-stage cookie baking journey"
     >
       <Choreography progress={progress} isMobile={isMobile} />

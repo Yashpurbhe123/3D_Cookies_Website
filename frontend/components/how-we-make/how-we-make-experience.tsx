@@ -160,7 +160,7 @@ export function HowWeMakeExperience() {
     <section
       ref={sectionRef}
       className="relative h-[850svh] bg-cocoa sm:h-[980svh] lg:h-[1100svh]"
-      aria-label="How Sweet Bite makes 100% eggless cookies — interactive 3D journey"
+      aria-label="How The Kukki Atlas makes 100% eggless cookies — interactive 3D journey"
     >
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
         {/* Adaptive atmospheric backdrop aura behind the WebGL stage */}

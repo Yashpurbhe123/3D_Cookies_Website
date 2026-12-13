@@ -57,7 +57,7 @@ export function StoryPreview() {
           />
           <Reveal className="flex flex-col gap-5">
             <p className="text-sm leading-relaxed text-cream/70 sm:text-base">
-              SWEET BITE is built on a simple belief: a great 100% eggless cookie or brownie can turn an ordinary
+              The Kukki Atlas is built on a simple belief: a great 100% eggless cookie or brownie can turn an ordinary
               afternoon into something unforgettable. We bake pure vegetarian recipes with patience and never rush the
               details.
             </p>

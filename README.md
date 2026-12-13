@@ -1,8 +1,8 @@
-# SWEET BITE — 100% Eggless & Pure Veg 3D Cookies & Brownies Website
+# The Kukki Atlas — 100% Eggless & Pure Veg 3D Cookies & Brownies Website
 
 > *100% Eggless. Pure Veg. Pure Indulgence.*
 
-An interactive, photorealistic 3D web experience for **SWEET BITE**, a **100% eggless, pure vegetarian** artisanal cookie and brownie bakery. Built with **Next.js (App Router)**, **React Three Fiber**, **Three.js**, **GSAP ScrollTrigger**, **Motion**, and **Tailwind CSS**.
+An interactive, photorealistic 3D web experience for **The Kukki Atlas**, a **100% eggless, pure vegetarian** artisanal cookie and brownie bakery. Built with **Next.js (App Router)**, **React Three Fiber**, **Three.js**, **GSAP ScrollTrigger**, **Motion**, and **Tailwind CSS**.
 
 ---
 
@@ -78,8 +78,9 @@ An interactive, photorealistic 3D web experience for **SWEET BITE**, a **100% eg
     │   ├── use-media.ts         # Responsive media query & reduced-motion hooks
     │   └── utils.ts             # Class name helper (cn)
     ├── public/
-    │   ├── icon.svg
-    │   └── images/              # Product & kitchen photography
+    │   ├── apple-icon.png
+    │   ├── icon.png
+    │   └── images/              # Brand logo, product & kitchen photography
     ├── .gitignore
     ├── next.config.mjs
     ├── package.json

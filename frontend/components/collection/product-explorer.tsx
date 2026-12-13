@@ -173,7 +173,7 @@ export function ProductExplorer({ products, title, highlight }: { products: Prod
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                   <span className="text-xs tracking-[0.16em] text-cream/55 uppercase">Freshly baked daily</span>
-                  <CtaLink href={`/contact?item=${product.slug}`}>Order This Flavour</CtaLink>
+                  <CtaLink href="/contact">Get in Touch</CtaLink>
                 </div>
               </motion.div>
             </AnimatePresence>

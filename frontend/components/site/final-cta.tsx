@@ -23,7 +23,7 @@ export function FinalCta({
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="luxury-panel flex flex-col items-center gap-6 rounded-[2.25rem] border border-caramel/20 bg-cocoa/65 px-6 py-12 text-center backdrop-blur-xl sm:gap-8 sm:px-12 sm:py-16">
           <VegBadge label="100% Eggless • Pure Veg" />
-          <Eyebrow>SWEET BITE</Eyebrow>
+          <Eyebrow>The Kukki Atlas</Eyebrow>
           <SplitHeading
             text={title}
             italicWords={highlight}

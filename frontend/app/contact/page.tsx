@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { Clock, Mail, Phone } from 'lucide-react'
 import { PageHeader } from '@/components/site/page-header'
 import { ContactForm } from '@/components/contact/contact-form'
 import { CopyButton } from '@/components/contact/copy-button'
@@ -8,23 +8,22 @@ import { VegBadge } from '@/components/site/veg-badge'
 import { site } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: 'Order & Contact',
-  description: 'Compose a 100% eggless pure veg custom box, book gifting hampers, or reach the SWEET BITE bakery.',
+  title: 'Contact Us',
+  description: 'Get in touch with The Kukki Atlas — 100% eggless, pure vegetarian cookies and brownies.',
 }
 
 export default function ContactPage() {
   const details = [
     { icon: Mail, label: 'Email', value: site.contact.email, href: `mailto:${site.contact.email}`, copy: true },
     { icon: Phone, label: 'Phone', value: site.contact.phone, href: `tel:${site.contact.phone.replace(/\s/g, '')}`, copy: true },
-    { icon: MapPin, label: 'Visit Kitchen', value: site.contact.address, copy: false },
   ]
   return (
     <>
       <PageHeader
-        eyebrow="100% Eggless • Order & Contact"
-        title="Let's bake something memorable."
-        highlight={['memorable.']}
-        intro="Build a custom assortment of our eggless cookies and brownies, inquire for gifting & celebrations, or send us a question."
+        eyebrow="100% Eggless • Contact Us"
+        title="Let's stay in touch."
+        highlight={['touch.']}
+        intro="Have a question about our 100% eggless cookies and brownies, or want to connect with our bakery? Reach out anytime."
         image="/images/cookie-stack.png"
       />
       <section className="bg-cocoa py-16 sm:py-24 lg:py-32" aria-label="Contact details and form">
@@ -66,7 +65,7 @@ export default function ContactPage() {
                 <span>Baking Hours &amp; Freshness</span>
               </div>
               <p className="text-sm leading-relaxed text-cream/75">
-                Monday – Sunday &bull; 9:00 AM to 9:00 PM. Trays come out warm throughout the day, packed fresh to order in keepsake boxes.
+                Monday – Sunday &bull; 9:00 AM to 9:00 PM. Trays come out warm throughout the day from our 100% eggless kitchen.
               </p>
             </div>
 

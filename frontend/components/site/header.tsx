@@ -121,7 +121,7 @@ export function Header() {
             </ul>
           </nav>
 
-          {/* Right: Bold Pure Veg tag + Solid Caramel Order CTA + Mobile Toggle */}
+          {/* Right: Bold Pure Veg tag + Solid Caramel Contact CTA + Mobile Toggle */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
             {/* Tablet quick collection links */}
             <div className="hidden items-center gap-1 md:flex lg:hidden">
@@ -162,7 +162,7 @@ export function Header() {
                   : 'border-caramel bg-caramel text-cocoa hover:border-cream hover:bg-cream',
               )}
             >
-              <span>Order</span>
+              <span>Contact</span>
               <span className="relative flex size-4 items-center justify-center overflow-hidden">
                 <ArrowUpRight className="size-3.5 stroke-[2.5] transition-transform duration-300 group-hover:translate-x-3 group-hover:-translate-y-3" />
                 <ArrowUpRight className="absolute -bottom-3 -left-3 size-3.5 stroke-[2.5] transition-transform duration-300 group-hover:translate-x-3 group-hover:-translate-y-3" />

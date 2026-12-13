@@ -74,7 +74,7 @@ export function GalleryHero({
             </span>
           </div>
 
-          <Eyebrow>Sweet Bite Lookbook</Eyebrow>
+          <Eyebrow>The Kukki Atlas Lookbook</Eyebrow>
 
           <SplitHeading
             as="h1"

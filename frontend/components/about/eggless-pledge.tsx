@@ -19,14 +19,14 @@ const faqs = [
       'Yes, without exception. No eggs enter our mixing bowls, benches, or baking trays. Every glaze, caramel drizzle, white chocolate chunk, and garnish is verified 100% pure vegetarian.',
   },
   {
-    question: 'What is the best way to warm Sweet Bite cookies and brownies at home?',
+    question: 'What is the best way to warm The Kukki Atlas cookies and brownies at home?',
     answer:
       'For that fresh-from-the-oven cocoa pool, microwave a cookie or brownie for 10 to 15 seconds, or warm it in a preheated oven at 160°C for 3 minutes. Wait 60 seconds before biting so the chocolate settles into a satin ribbon.',
   },
   {
-    question: 'How long do boxes stay fresh, and can we book hampers for events?',
+    question: 'How long do cookies and brownies stay fresh?',
     answer:
-      'Stored in an airtight tin at cool room temperature, our cookies stay soft for up to 5 days and brownies stay fudgy for 7 days (or up to 10 days chilled). Bespoke boxes of 4, 8, or 12 and event hampers can be tailored through our Order & Contact page.',
+      'Stored in an airtight tin at cool room temperature, our cookies stay soft for up to 5 days and brownies stay fudgy for 7 days (or up to 10 days chilled). Reach out through our Contact page for any questions.',
   },
 ] as const
 
@@ -46,10 +46,10 @@ export function EgglessPledge() {
               className="text-3xl text-cream sm:text-4xl lg:text-5xl"
             />
             <p className="max-w-md text-sm leading-relaxed text-cream/70 sm:text-base">
-              Everything you might wonder about our eggless recipes, reheating rituals, and bespoke gift boxes.
+              Everything you might wonder about our eggless recipes, reheating rituals, and pure veg kitchen standards.
             </p>
             <div className="pt-2">
-              <CtaLink href="/contact">Request a Bespoke Box</CtaLink>
+              <CtaLink href="/contact">Get in Touch</CtaLink>
             </div>
           </div>
         </div>
